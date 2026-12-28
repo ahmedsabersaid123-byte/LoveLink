@@ -172,7 +172,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="hdr-tpl-badge" class="hidden sm:inline-flex px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">الحب الملكي</span>
         </div>
 
-        <a href="/stitch/final-preview.html" data-nav="/stitch/final-preview.html"  class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer shrink-0">
+        <a href="/stitch/final-preview.html" data-nav="/stitch/final-preview.html" onclick="event.preventDefault(); saveGift(giftState); window.parent.postMessage({ type: 'LOVELINK_OPEN_FINAL_PREVIEW' }, window.location.origin);" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer shrink-0">
           <span>معاينة الهدية</span>
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
         </a>
@@ -624,7 +624,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </dl>
 
           <div class="flex flex-col gap-gutter-sm">
-            <a href="/stitch/final-preview.html" data-nav="/stitch/final-preview.html"  class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer">
+            <a href="/stitch/final-preview.html" data-nav="/stitch/final-preview.html" onclick="event.preventDefault(); saveGift(giftState); window.parent.postMessage({ type: 'LOVELINK_OPEN_FINAL_PREVIEW' }, window.location.origin);" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
               <span>معاينة الهدية</span>
             </a>
