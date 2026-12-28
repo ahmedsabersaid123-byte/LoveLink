@@ -839,6 +839,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function pickMusic(opt) {
+      if (opt !== 'custom' && customMusicAudio && !customMusicAudio.paused) {
+        customMusicAudio.pause();
+        audioPlaying = false;
+        const icon = document.getElementById('audio-preview-icon');
+        const lbl = document.getElementById('audio-preview-lbl');
+        if (icon) icon.textContent = 'play_arrow';
+        if (lbl) lbl.textContent = 'تشغيل اللحن';
+      }
       giftState.musicOption = opt;
       saveGift(giftState);
       syncUI();
