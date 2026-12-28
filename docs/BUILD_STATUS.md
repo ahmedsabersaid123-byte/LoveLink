@@ -12,3 +12,7 @@
 - [ ] Test all flows on Android and desktop.
 
 The seven-day expiry policy is documented in `docs/STORAGE_AND_EXPIRY_POLICY.md`. The current frontend is a starting shell; it does not yet create real shareable gifts or delete remote files.
+
+- [x] Connect the Stitch success screen to the current prototype flow.
+- [x] Remove the fake public share URL from the success screen; clearly explain that cross-device sharing requires backend storage and server-side password checks.
+- [ ] Implement real backend storage, public share IDs, secure password verification, and seven-day automatic expiry cleanup.
