@@ -10,7 +10,7 @@ const templates: Template[] = [
 ];
 
 export default function App() {
-  const [page,setPage] = useState<"home"|"templates"|"preview">("home");
+  const [page,setPage] = useState<"home"|"templates"|"preview"|"customization">("home");
   const [selected,setSelected] = useState<string|null>(null);
   const [preview,setPreview] = useState<string>("royal");
   const goTemplates = () => { setPage("templates"); window.scrollTo(0,0); };
@@ -18,6 +18,7 @@ export default function App() {
     setSelected(id);
     localStorage.setItem("lovelink_gift_state", JSON.stringify({templateId:id}));
   };
+  if(page==="customization") return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="تخصيص هدية LoveLink" src="/stitch/customization.html" allow="microphone; autoplay" /></main>;
   if(page==="preview") return <main className="stitch-preview-shell">
     <div className="stitch-preview-topbar">
       <button onClick={()=>{setPage("templates");window.scrollTo(0,0)}}><ArrowLeft size={17}/> رجوع للقوالب</button>
@@ -39,7 +40,7 @@ export default function App() {
     </section> : <section className="templates-page">
       <button className="back-link" onClick={()=>setPage("home")}><ArrowLeft size={16}/> الرئيسية</button><div className="section-heading"><div className="eyebrow"><Sparkles size={15}/> اختاروا شكل حكايتكم</div><h1>كل قصة وليها <em>ستايل.</em></h1><p>اختار القالب الأقرب لروح هديتك. المعاينة تفتح صفحة Stitch الأصلية بكامل تفاصيلها ومحتواها التجريبي.</p></div>
       <div className="template-grid">{templates.map(t=><article className={`template-card ${t.className} ${selected===t.id?"chosen":""}`} key={t.id}><div className="template-visual"><span className="visual-kicker">{t.en}</span><div className="visual-symbol">{t.id==="royal"?"✦":t.id==="dream"?"☾":t.id==="memories"?"♡":"—"}</div><div className="visual-line"/><span className="visual-mood">{t.mood}</span></div><div className="template-info"><div><h2>{t.name}</h2><p>{t.desc}</p></div><div className="card-actions"><button className="outline" onClick={()=>{setPreview(t.id);setPage("preview");window.scrollTo(0,0)}}><Eye size={16}/> معاينة كاملة</button><button className="primary small" onClick={()=>choose(t.id)}>{selected===t.id?"تم الاختيار":"اختيار القالب"}</button></div></div></article>)}</div>
-      {selected && <div className="selection-bar"><span>تم اختيار قالب <b>{templates.find(t=>t.id===selected)?.name}</b></span><button className="primary small" onClick={()=>alert("الخطوة التالية: صفحة التخصيص")}>كمّل التخصيص <ArrowLeft size={16}/></button></div>}
+      {selected && <div className="selection-bar"><span>تم اختيار قالب <b>{templates.find(t=>t.id===selected)?.name}</b></span><button className="primary small" onClick={()=>{setPage("customization");window.scrollTo(0,0)}}>كمّل التخصيص <ArrowLeft size={16}/></button></div>}
     </section>}
     <footer>LoveLink <span>•</span> كل حكاية تستاهل تتقال بطريقتها.</footer>
   </main>;
