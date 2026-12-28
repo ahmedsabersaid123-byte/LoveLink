@@ -465,10 +465,77 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function toggleMusic() {
-      musicPlaying = !musicPlaying;
+
+    const MUSIC_DB_NAME = 'lovelink-media';
+    function openMusicDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(MUSIC_DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains('media')) request.result.createObjectStore('media');
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+    async function storeCustomMusic(file) {
+      const db = await openMusicDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').put(file, 'custom-music');
+        tx.oncomplete = () => { db.close(); resolve(true); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+    async function readCustomMusic() {
+      const db = await openMusicDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('media', 'readonly');
+        const request = tx.objectStore('media').get('custom-music');
+        request.onsuccess = () => { const value = request.result || null; db.close(); resolve(value); };
+        request.onerror = () => { db.close(); reject(request.error); };
+      });
+    }
+    async function deleteCustomMusic() {
+      const db = await openMusicDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').delete('custom-music');
+        tx.oncomplete = () => { db.close(); resolve(true); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+
+    let customMusicAudio = null;
+    let customMusicObjectUrl = null;
+    async function toggleMusic() {
       const lbl = document.getElementById('fp-music-lbl');
       const icon = document.getElementById('fp-music-icon');
+      if (giftState.musicOption === 'custom') {
+        try {
+          if (!customMusicAudio) {
+            const blob = await readCustomMusic();
+            if (!blob) { showToast('ملف الأغنية غير موجود على هذا الجهاز.'); return; }
+            customMusicObjectUrl = URL.createObjectURL(blob);
+            customMusicAudio = new Audio(customMusicObjectUrl);
+            customMusicAudio.addEventListener('ended', () => {
+              musicPlaying = false;
+              if (lbl) lbl.textContent = 'تشغيل اللحن';
+              if (icon) icon.textContent = 'music_note';
+            });
+          }
+          if (customMusicAudio.paused) {
+            await customMusicAudio.play();
+            musicPlaying = true;
+          } else {
+            customMusicAudio.pause();
+            musicPlaying = false;
+          }
+          if (lbl) lbl.textContent = musicPlaying ? 'إيقاف اللحن' : 'تشغيل اللحن';
+          if (icon) icon.textContent = musicPlaying ? 'pause' : 'music_note';
+        } catch (error) { showToast('تعذر تشغيل الأغنية.'); }
+        return;
+      }
+      musicPlaying = !musicPlaying;
       if (lbl) lbl.textContent = musicPlaying ? 'إيقاف اللحن' : 'تشغيل اللحن';
       if (icon) icon.textContent = musicPlaying ? 'pause' : 'music_note';
       if (musicPlaying) {
@@ -1372,8 +1439,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    renderExperience();
-    setInterval(updateCounter, 1000);
+    (async () => {
+      if (giftState.musicOption === 'custom' && giftState.customMusicStored) {
+        try {
+          const blob = await readCustomMusic();
+          if (blob) {
+            customMusicObjectUrl = URL.createObjectURL(blob);
+            customMusicAudio = new Audio(customMusicObjectUrl);
+          }
+        } catch (error) {}
+      }
+      renderExperience();
+      setInterval(updateCounter, 1000);
+    })();
   </script>
 
 
