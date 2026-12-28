@@ -256,7 +256,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- شريط معاينة الهدية الحقيقية -->
     <header class="sticky top-0 z-40 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant">
       <div class="max-w-7xl mx-auto px-page-margin py-2.5 flex flex-wrap items-center justify-between gap-gutter-sm">
-        <a href="/stitch/customization.html" data-nav="/stitch/customization.html" onclick="saveGift(giftState)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container cursor-pointer shrink-0">
+        <a href="/stitch/customization.html" data-nav="/stitch/customization.html" onclick="event.preventDefault(); saveGift(giftState); window.parent.postMessage({ type: 'LOVELINK_OPEN_CUSTOMIZATION' }, window.location.origin);" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container cursor-pointer shrink-0">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
           <span>العودة للتعديل</span>
         </a>
