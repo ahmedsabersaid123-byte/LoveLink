@@ -29,3 +29,12 @@
 .theme-dream .memory-item,.theme-dream .reason-card,.theme-dream .note-card,.theme-dream .gift-ending{box-shadow:0 12px 35px #98778b18}.theme-memories .memory-item,.theme-memories .reason-card,.theme-memories .note-card{border-radius:2px;box-shadow:4px 5px 0 #6d4c3420}
 @keyframes giftFloat{50%{transform:translateY(-7px)}}@keyframes giftAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(max-width:650px){.preview-toolbar{padding:10px 12px;flex-wrap:wrap}.preview-toolbar>span{order:3;width:100%;text-align:center;font-size:10px}.gift-cover{min-height:590px;padding-top:65px}.gift-section{padding:70px 18px}.memory-item,.memory-item:nth-child(even){grid-template-columns:1fr;text-align:center;gap:12px}.memory-item:nth-child(even) img{order:0}.memory-item img{height:210px}.demo-gallery{gap:7px}.demo-gallery img{height:125px}.demo-gallery button{padding:5px}.demo-gallery span{font-size:10px}.reason-grid,.note-stack{grid-template-columns:1fr}.reason-card{min-height:140px}.preview-toolbar button{font-size:11px;padding:8px}.cover-message{font-size:14px}}
+
+
+/* Original Stitch preview */
+.stitch-preview-shell{position:fixed;inset:0;z-index:1000;background:#fbf8f4;display:flex;flex-direction:column}
+.stitch-preview-topbar{height:52px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#21161a;color:#f8eee8;border-bottom:1px solid #ffffff22;font-size:12px}
+.stitch-preview-topbar button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;padding:8px 4px;font-size:12px;cursor:pointer}
+.stitch-preview-topbar .preview-pick{background:#d9b77f;color:#241a16;padding:8px 12px;border-radius:5px;font-weight:700}
+.stitch-preview-frame{display:block;width:100%;height:calc(100dvh - 52px);border:0;background:#fbf8f4;flex:1;min-height:0}
+@media(max-width:480px){.stitch-preview-topbar{height:48px;min-height:48px;padding:0 8px}.stitch-preview-topbar span{font-size:10px}.stitch-preview-topbar button{font-size:11px}.stitch-preview-frame{height:calc(100dvh - 48px)}}
