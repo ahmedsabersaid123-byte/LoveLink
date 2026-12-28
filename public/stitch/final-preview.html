@@ -1439,19 +1439,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    (async () => {
-      if (giftState.musicOption === 'custom' && giftState.customMusicStored) {
-        try {
-          const blob = await readCustomMusic();
-          if (blob) {
-            customMusicObjectUrl = URL.createObjectURL(blob);
-            customMusicAudio = new Audio(customMusicObjectUrl);
-          }
-        } catch (error) {}
-      }
-      renderExperience();
-      setInterval(updateCounter, 1000);
-    })();
+    // Render the gift immediately. Custom audio is loaded only after the visitor presses Play.
+    renderExperience();
+    setInterval(updateCounter, 1000);
   </script>
 
 
