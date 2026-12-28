@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowUpLeft, Eye, Heart, Sparkles, LockKeyhole, Camera, Music2, ChevronDown, X } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, Eye, Heart, Sparkles, ChevronDown, X } from "lucide-react";
 
 type Template = { id: string; name: string; en: string; desc: string; className: string; mood: string };
 const templates: Template[] = [
