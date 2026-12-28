@@ -796,9 +796,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function saveGift(state) {
       try { localStorage.setItem('lovelink_gift_state', JSON.stringify(state)); } catch (e) {}
       try {
-        const encoded = '#state=' + encodeURIComponent(JSON.stringify(state));
+        // Keep navigation URLs short. The complete gift state is already persisted in localStorage.
         document.querySelectorAll('a[data-nav]').forEach(a => {
-          a.setAttribute('href', a.getAttribute('data-nav') + encoded);
+          a.setAttribute('href', a.getAttribute('data-nav'));
         });
       } catch (e) {}
     }
@@ -824,12 +824,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function saveAndGo(url) {
       saveGift(giftState);
-      const encoded = '#state=' + encodeURIComponent(JSON.stringify(giftState));
       if (window.location.protocol === 'about:') {
         showToast('تم حفظ بيانات الهدية.');
         return;
       }
-      window.location.href = url + encoded;
+      // Avoid serializing large gift data (especially photos/audio metadata) into the URL.
+      window.location.assign(url);
     }
 
     function pickTemplate(id) {
