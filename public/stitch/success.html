@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl" class="overflow-x-hidden"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تم إنشاء هديتك بنجاح! — LoveLink</title>
+  <title>معاينتك جاهزة! — LoveLink</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -189,29 +189,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p id="ss-subtitle" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-xl mx-auto"></p>
         </div>
 
-        <!-- رابط المشاركة التجريبي -->
-        <div class="w-full p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
-          <span id="ss-link" dir="ltr" class="font-mono text-mono-md text-light-primary select-all break-all">https://lovelink.app/g/kareem-mariam-1402</span>
-          <button type="button" onclick="copyDemoLink()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer shrink-0">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
-            <span id="copy-btn-lbl">نسخ الرابط</span>
-          </button>
+        <div class="w-full p-gutter-lg rounded-md bg-light-secondary-container border border-light-outline-variant text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_off</span>
+          <strong class="font-headline text-title-md">رابط المشاركة الحقيقي لسه مش متاح</strong>
+          <p class="font-body text-body-md text-light-on-secondary-container max-w-xl">بيانات الهدية محفوظة حاليًا على نفس الجهاز والمتصفح فقط. هنفعّل رابطًا يشتغل على أجهزة تانية بعد إضافة التخزين السحابي والتحقق الآمن من كلمة المرور.</p>
         </div>
-
-        <div class="w-full p-gutter-md rounded bg-light-secondary-container text-light-on-secondary-container flex flex-col sm:flex-row items-center justify-center gap-gutter-sm text-center">
-          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">lock</span>
-          <span id="ss-pass-note" class="font-label text-label-md">كلمة مرور الهدية: 1402 — شاركها مع من تحب ليتمكن من فتح الهدية</span>
-        </div>
-
-        <p class="font-body text-body-md text-light-on-surface-variant max-w-lg text-pretty">
-          هذا رابط مشاركة تجريبي يوضح شكل الرابط الخاص الذي يحصل عليه المُستلم لفتح هديته في أي وقت.
-        </p>
 
         <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-sm">
-          <button type="button" onclick="saveAndGo(&#39;../final-preview/FinalPreview.html&#39;)" class="px-gutter-lg py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container cursor-pointer">
+          <button type="button" onclick="saveAndGo('/stitch/final-preview.html')" class="px-gutter-lg py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container cursor-pointer">
             معاينة الهدية
           </button>
-          <button type="button" onclick="saveAndGo(&#39;../homepage/Homepage.html&#39;)" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer">
+          <button type="button" onclick="window.location.href='/'" class="px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer">
             العودة للرئيسية
           </button>
         </div>
@@ -289,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const sName = giftState.senderName || 'كريم';
       const rName = giftState.recipientName || 'مريم';
       const pwd = giftState.password || '1402';
-      document.getElementById('ss-subtitle').textContent = `أصبحت هدية ${sName} إلى ${rName} جاهزة للمشاركة عبر الرابط الخاص التالي.`;
+      document.getElementById('ss-subtitle').textContent = `أصبحت معاينة هدية ${sName} إلى ${rName} جاهزة. دي نسخة تجريبية محفوظة على جهازك.`;
       document.getElementById('ss-pass-note').textContent = `كلمة مرور الهدية: ${pwd} — شاركها مع من تحب ليتمكن من فتح الهدية`;
       const slug = encodeURIComponent((giftState.templateId || 'royal') + '-' + pwd).toLowerCase();
       document.getElementById('ss-link').textContent = `https://lovelink.app/g/${slug}`;
