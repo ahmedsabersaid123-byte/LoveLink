@@ -266,10 +266,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span>المعاينة النهائية لهديتك</span>
         </span>
 
-        <a href="/stitch/success.html" data-nav="/stitch/success.html" onclick="saveGift(giftState)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer shrink-0">
+        <button id="create-gift-btn" type="button" onclick="createCloudGift()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer shrink-0">
           <span>تأكيد وإنشاء الهدية</span>
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-        </a>
+        </button>
       </div>
     </header>
 
@@ -436,11 +436,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } catch (e) {}
     }
 
+    const cloudParams = new URLSearchParams(window.location.search);
+    const cloudApiUrl = cloudParams.get('api') || '';
+    const cloudApiKey = cloudParams.get('key') || '';
+    const sharedGiftSlug = cloudParams.get('gift') || '';
+    const isSharedGift = Boolean(sharedGiftSlug);
+    if (isSharedGift) {
+      const header = document.querySelector('body > div > header');
+      if (header) header.hidden = true;
+    }
+
     let giftState = loadGift();
     let musicPlaying = false;
     let lightboxIdx = 0;
     let discoveredReasons = new Set();
     let voiceAudioEl = null;
+
+    async function cloudRequest(method, payload) {
+      if (!cloudApiUrl || !cloudApiKey) throw new Error('إعدادات الاتصال بالسيرفر غير موجودة. تأكد من إعداد متغيرات Supabase في المشروع.');
+      const response = await fetch(cloudApiUrl + (method === 'GET' ? '?slug=' + encodeURIComponent(sharedGiftSlug) : ''), {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': cloudApiKey,
+          'Authorization': 'Bearer ' + cloudApiKey
+        },
+        ...(payload ? { body: JSON.stringify(payload) } : {})
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error(result.error || 'تعذر الاتصال بالسيرفر.');
+      return result;
+    }
+
+    async function createCloudGift() {
+      const button = document.getElementById('create-gift-btn');
+      if (!button || button.disabled) return;
+      const original = button.innerHTML;
+      button.disabled = true;
+      button.innerHTML = '<span>جاري إنشاء الهدية...</span>';
+      try {
+        const result = await cloudRequest('POST', {
+          template: giftState.templateId || 'royal',
+          content: giftState
+        });
+        const url = new URL(window.location.href);
+        url.searchParams.set('gift', result.gift.slug);
+        history.replaceState(null, '', url.pathname + url.search);
+        showToast('تم حفظ الهدية على السحابة!');
+        setTimeout(() => {
+          const shareUrl = url.toString();
+          document.body.insertAdjacentHTML('beforeend', '<div id="share-result" class="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4"><div class="bg-white text-slate-900 rounded-xl p-6 max-w-md w-full text-center"><h2 class="text-xl font-bold mb-3">اتعملت هديتك!</h2><p class="mb-3">ده رابط المشاركة. افتحيه من جهاز تاني للتجربة.</p><input id="share-url-input" readonly class="w-full border rounded p-2 text-sm mb-3" dir="ltr"><button type="button" class="px-5 py-2 rounded bg-rose-800 text-white" onclick="navigator.clipboard.writeText(document.getElementById(\'share-url-input\').value);this.textContent=\'تم النسخ\'">نسخ الرابط</button></div></div>');
+          document.getElementById('share-url-input').value = shareUrl;
+        }, 250);
+      } catch (error) {
+        showToast(error.message || 'حصل خطأ أثناء إنشاء الهدية.');
+        button.disabled = false;
+        button.innerHTML = original;
+      }
+    }
+
+    async function loadSharedGift() {
+      const result = await cloudRequest('GET');
+      if (!result.gift || !result.gift.content) throw new Error('الهدية غير موجودة.');
+      giftState = Object.assign({}, EMPTY_GIFT, result.gift.content);
+      giftState.sectionVisibility = Object.assign({}, EMPTY_GIFT.sectionVisibility, result.gift.content.sectionVisibility || {});
+      giftState.voiceMessage = Object.assign({}, EMPTY_GIFT.voiceMessage, result.gift.content.voiceMessage || {});
+      renderExperience();
+    }
 
     function showToast(msg) {
       const toast = document.getElementById('proto-toast');
@@ -1439,8 +1501,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    // Render the gift immediately. Custom audio is loaded only after the visitor presses Play.
-    renderExperience();
+    // Shared links load the saved gift from Supabase; creator previews keep using the local draft.
+    if (isSharedGift) {
+      loadSharedGift().catch(error => {
+        const viewport = document.getElementById('gift-viewport');
+        if (viewport) viewport.innerHTML = '<div class="p-8 text-center"><h2 class="text-xl font-bold mb-2">مش قادرين نفتح الهدية</h2><p></p></div>';
+        const message = document.querySelector('#gift-viewport p');
+        if (message) message.textContent = error.message || 'تأكد من الرابط وحاول تاني.';
+      });
+    } else {
+      renderExperience();
+    }
     setInterval(updateCounter, 1000);
   </script>
 
