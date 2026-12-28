@@ -1,0 +1,1201 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="scroll-smooth overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معاينة القالب — LoveLink</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B8862D',
+        'royal-burgundy': '#580F24',
+        'royal-wine': '#3D0817',
+        'royal-gold': '#D4AF37',
+        'dream-pink': '#FCE7F3',
+        'dream-lavender': '#EDE9FE',
+        'dream-ivory': '#FDF9F6',
+        'vintage-paper': '#F4ECD8',
+        'memories-ink': '#3B2B23',
+        'minimal-cream': '#FAF6EE',
+        'minimal-stone': '#E5DFD5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#6B142C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C1D3B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8A5A19',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F9EFE0',
+        'light-on-secondary-container': '#4A2E07',
+        'light-tertiary': '#7A3E52',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8F4',
+        'light-on-background': '#23191C',
+        'light-surface': '#FBF8F4',
+        'light-surface-dim': '#E8E0D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F1EB',
+        'light-surface-container': '#EFE8DF',
+        'light-surface-container-high': '#E8DFD4',
+        'light-surface-container-highest': '#E0D5C8',
+        'light-on-surface': '#23191C',
+        'light-surface-variant': '#F3E6EA',
+        'light-on-surface-variant': '#5C474E',
+        'light-outline': '#8B747B',
+        'light-outline-variant': '#DECED3',
+        'light-inverse-surface': '#2E1F24',
+        'light-inverse-on-surface': '#FBF8F4',
+        'dark-primary': '#F2B8C6',
+        'dark-on-primary': '#4A091B',
+        'dark-primary-container': '#8C1D3B',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E6C17A',
+        'dark-on-secondary': '#3B2404',
+        'dark-secondary-container': '#5C3D12',
+        'dark-on-secondary-container': '#F9EFE0',
+        'dark-tertiary': '#E5B4C3',
+        'dark-on-tertiary': '#421B28',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#181013',
+        'dark-on-background': '#F5ECEF',
+        'dark-surface': '#181013',
+        'dark-surface-dim': '#120B0E',
+        'dark-surface-bright': '#332429',
+        'dark-surface-container-lowest': '#120B0E',
+        'dark-surface-container-low': '#21161A',
+        'dark-surface-container': '#291C21',
+        'dark-surface-container-high': '#332429',
+        'dark-surface-container-highest': '#3E2D33',
+        'dark-on-surface': '#F5ECEF',
+        'dark-surface-variant': '#4F3A41',
+        'dark-on-surface-variant': '#D7C2C8',
+        'dark-outline': '#A18A91',
+        'dark-outline-variant': '#4F3A41',
+        'dark-inverse-surface': '#F5ECEF',
+        'dark-inverse-on-surface': '#23191C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alexandria"', 'sans-serif'],
+        'headline': ['"Alexandria"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Sans Arabic"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '64px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Aref+Ruqaa:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    .font-royal { font-family: 'Amiri', 'Alexandria', serif; }
+    .font-hand { font-family: 'Aref Ruqaa', 'Alexandria', cursive; }
+
+    .flip-card { perspective: 1100px; }
+    .flip-inner { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; position: relative; min-height: 220px; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; position: absolute; inset: 0; }
+    .flip-back { transform: rotateY(180deg); visibility: hidden; }
+    .flip-card.flipped .flip-front { visibility: hidden; }
+    .flip-card.flipped .flip-back { visibility: visible; }
+
+    .royal-spotlight { background: radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.2), transparent 62%); }
+    .royal-double-frame { box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.55), 0 24px 60px rgba(0, 0, 0, 0.45); }
+
+    .dream-glow {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(252, 231, 243, 0.92), transparent 52%),
+        radial-gradient(circle at 80% 30%, rgba(237, 233, 254, 0.92), transparent 52%),
+        radial-gradient(circle at 50% 85%, rgba(252, 231, 243, 0.7), transparent 55%);
+    }
+    .dream-stars {
+      background-image:
+        radial-gradient(rgba(107, 20, 44, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(184, 134, 45, 0.18) 1.5px, transparent 0);
+      background-size: 36px 36px, 54px 54px;
+      background-position: 0 0, 18px 22px;
+    }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    .animate-float-slow { animation: floatSlow 4.8s ease-in-out infinite; }
+
+    .theme-memories-bg {
+      background-color: #F4ECD8;
+      background-image: radial-gradient(rgba(59, 43, 35, 0.08) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+    .ruled-paper {
+      background-color: #FFFDF8;
+      background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(59, 43, 35, 0.1) 32px);
+      line-height: 32px;
+    }
+    .washi-tape {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+      width: 78px; height: 22px; background: rgba(212, 175, 55, 0.42);
+      border-left: 1px dashed rgba(59, 43, 35, 0.25); border-right: 1px dashed rgba(59, 43, 35, 0.25);
+    }
+
+    .reveal-scene { opacity: 0; transform: translateY(28px) scale(0.985); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+    .reveal-scene.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes fadeReveal { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .animate-reveal { animation: fadeReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .wave-bar { transition: transform 0.25s ease, opacity 0.25s ease; }
+    .voice-playing .wave-bar { animation: wavePulse 0.9s ease-in-out infinite alternate; }
+    .voice-playing .wave-bar:nth-child(2n) { animation-delay: 0.18s; }
+    .voice-playing .wave-bar:nth-child(3n) { animation-delay: 0.35s; }
+    @keyframes wavePulse { from { transform: scaleY(0.55); opacity: 0.65; } to { transform: scaleY(1.1); opacity: 1; } }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- شريط المعاينة التجريبية -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <a href="../template-selection/TemplateSelection.html" data-nav="../template-selection/TemplateSelection.html" onclick="syncBackHref(this)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          <span>العودة للقوالب</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-1 rounded-full border border-light-outline-variant overflow-x-auto max-w-full" role="group" aria-label="تبديل القالب التجريبي">
+          <button type="button" onclick="switchDemo(&#39;royal&#39;)" data-pt="royal" class="pt-btn px-gutter-md py-1.5 rounded-full font-label text-label-sm cursor-pointer whitespace-nowrap">الحب الملكي</button>
+          <button type="button" onclick="switchDemo(&#39;dream&#39;)" data-pt="dream" class="pt-btn px-gutter-md py-1.5 rounded-full font-label text-label-sm cursor-pointer whitespace-nowrap">الحلم</button>
+          <button type="button" onclick="switchDemo(&#39;memories&#39;)" data-pt="memories" class="pt-btn px-gutter-md py-1.5 rounded-full font-label text-label-sm cursor-pointer whitespace-nowrap">ذكرياتنا</button>
+          <button type="button" onclick="switchDemo(&#39;minimal&#39;)" data-pt="minimal" class="pt-btn px-gutter-md py-1.5 rounded-full font-label text-label-sm cursor-pointer whitespace-nowrap">البساطة</button>
+        </div>
+
+        <a href="../creation-steps/CreationSteps.html" data-nav="../creation-steps/CreationSteps.html" onclick="chooseThisTemplate(this)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors shrink-0">
+          <span>اختيار هذا القالب</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- إطار الهدية التجريبية -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-gutter-lg">
+      <div class="mb-gutter-md flex flex-wrap items-center justify-center gap-gutter-sm text-center">
+        <span id="tp-badge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">visibility</span>
+          <span>معاينة تجريبية بمحتوى افتراضي • لن تؤثر على بياناتك</span>
+        </span>
+      </div>
+
+      <div id="gift-frame" class="rounded-lg border overflow-hidden shadow-2xl relative">
+        <section id="demo-gate"></section>
+        <article id="demo-story" hidden></article>
+      </div>
+    </main>
+  </div>
+
+  <!-- نافذة رسالة الزر المخصص -->
+  <div id="demo-modal" hidden class="fixed inset-0 z-50 bg-light-on-background/60 backdrop-blur-sm flex items-center justify-center p-page-margin" onclick="if(event.target===this) closeModal()">
+    <div class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-lg p-gutter-xl max-w-md w-full shadow-2xl flex flex-col gap-gutter-md text-center animate-reveal">
+      <span class="material-symbols-outlined text-headline-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+      <h3 id="demo-modal-title" class="font-headline text-headline-sm"></h3>
+      <p id="demo-modal-body" class="font-body text-body-lg text-light-on-surface-variant text-pretty"></p>
+      <button type="button" onclick="closeModal()" class="mt-gutter-sm px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer self-center">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- نافذة عرض الصورة المكبرة (Lightbox) -->
+  <div id="lightbox-modal" hidden class="fixed inset-0 z-50 bg-light-on-background/85 backdrop-blur-md flex items-center justify-center p-page-margin" onclick="if(event.target===this) closeLightbox()">
+    <div class="relative max-w-3xl w-full bg-light-surface-container-lowest text-light-on-surface rounded-lg overflow-hidden shadow-2xl border border-light-outline-variant animate-reveal">
+      <button type="button" onclick="closeLightbox()" aria-label="إغلاق" class="absolute top-3 left-3 z-10 w-10 h-10 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface flex items-center justify-center shadow cursor-pointer">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+      <img id="lb-img" src alt class="w-full max-h-[696px] object-contain bg-light-on-background" data-stitch-vh="max-h-[696px]===max-h-[68vh]">
+      <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div>
+          <h4 id="lb-caption" class="font-title text-headline-sm"></h4>
+          <p id="lb-date" class="font-label text-label-sm text-light-on-surface-variant"></p>
+        </div>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" onclick="stepLightbox(-1)" aria-label="الصورة السابقة" class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+          <span id="lb-counter" class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs tabular-nums"></span>
+          <button type="button" onclick="stepLightbox(1)" aria-label="الصورة التالية" class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="9ddd5e4d2867e0c1===../../images/love_royal.jpg|||4e4b0df5a1409050===../../images/love_memories.jpg|||74067afcf3cbb5c4===../../images/love_dream.jpg|||9ddd5e4d2867e0c1===../../images/love_royal.jpg|||4e4b0df5a1409050===../../images/love_memories.jpg|||74067afcf3cbb5c4===../../images/love_dream.jpg|||74067afcf3cbb5c4===../../images/love_dream.jpg|||4e4b0df5a1409050===../../images/love_memories.jpg|||3941f361fe7a28a0===../../images/love_minimal.jpg|||9ddd5e4d2867e0c1===../../images/love_royal.jpg">
+    const DEMO_DATA = {
+      senderName: 'كريم',
+      recipientName: 'مريم',
+      welcomeMessage: 'إلى أجمل صدفة في حياتي، جمعت لك هنا تفاصيلنا الصغيرة التي لا تُنسى.',
+      password: '1402',
+      firstMetDate: '2025-02-14',
+      musicLabel: 'لحن البيانو الهادئ',
+      journeyMemories: [
+        {
+          title: 'أول لقاء وصدفة لم ننسها',
+          date: '١٤ فبراير ٢٠٢٥',
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrCyhToGy7VPOz8OLT_KKfkHH4ohbZrSR31kxglJmn8dPFXUmuYCd_tMkTz41NzIPs0OUgvn4u6eMe2gaUWz2EbJYBoqp7-q4ogdnbfdpllsVuWditXXlTgAD73MRJ7Usm1ITGDQT0FAnU4PYezRuJpXpQHKvZzRFzJynlE0KdWNF5sXlS11CkWs4qU68Oy1FerFaPz6dzv67XbYvvbU573OYnmcqK28orefixN4MHdZFC8MnQw',
+          description: 'في ذلك المساء الهادئ، بدأ حديثنا البسيط الذي تحول إلى أجمل حكاية في عمري.'
+        },
+        {
+          title: 'رسائلنا ودفتر الذكريات',
+          date: '١٠ أغسطس ٢٠٢٥',
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDxiquEJ6cLXXsn2sxyTmFfiYFjxOLnirknx7HPO4Fu8pwvnDCnC7NR4qNeqDyHS7ZkGPCi6jR7uaJUc4eHaVptOEGZjXiOXBpOSuSXSalPs8GjGSienXxKokAlUvHHKprCMnvZmbwHik2Gk85-K6LDeywsvhYbUBNiUm95mgzrEP8AuFSOP8hBHmRBcq3HJSPh6Yy39PC8gQH-c0i1PV76SMLJFX5yAykz_4cQmLy6Ga_Xo295zfsB',
+          description: 'كل ورقة صغيرة كتبنا فيها أمنياتنا معًا صارت اليوم ذكرى لا تُقدر بثمن.'
+        },
+        {
+          title: 'سهرة تحت النجوم',
+          date: '٢٢ نوفمبر ٢٠٢٥',
+          photo: 'https://lh3.googleusercontent.com/aida/ALJJyrA0OPbdCdEsArFNhMiVYc4fckejK2nG-Hp9BdiGkIXtMpJNmfcimC8eymrmGNeY9B85MH6NafIJ3u9UmEpIMkc9oNs8Id4PHp3TIJUF8mOHFN2feukZveFzHF0Bcd7ft-AMH6OlUJGeZZWYNTqxEQO9WRAgVdHdo7_IRT_QV7dLPkOcw0uq7L0TMWppIW8bHPa8v6g8w6RVfix7oNjNqxQnue3AD6fTuKLGVmUEegbTNys_-OU',
+          description: 'ضحكنا كثيرًا وقتها وتمنينا أن يتوقف الزمن عند تلك اللحظة.'
+        }
+      ],
+      loveReasons: [
+        { title: 'ضحكتك الصافية', description: 'تغيّر مزاج يومي كله وتجعل كل تعب يختفي في لحظة.', icon: 'sentiment_very_satisfied' },
+        { title: 'اهتمامك بالتفاصيل', description: 'تتذكرين أصغر الأشياء التي أسعدتني يومًا ما.', icon: 'favorite' },
+        { title: 'هدوؤك وقت الزعل', description: 'تعرفين دائمًا كيف تحتوي الموقف بكلمة طيبة.', icon: 'spa' },
+        { title: 'وجودك بجانبي', description: 'أشعر معك أنني في بيتي أينما كنا.', icon: 'auto_awesome' }
+      ],
+      voiceMessage: {
+        title: 'رسالة بصوتي ليكي',
+        description: 'اسمعي الكلمتين دول وقت ما تحبي تبتسمي.'
+      },
+      textSections: [
+        { title: 'حكاية بدأت بالصدفة', content: 'لم أكن أعلم أن تلك اللحظة العابرة ستكون بداية أجمل فصل في حياتي، وأن وجودك سيغير معنى كل يوم قادم.' }
+      ],
+      cards: [
+        { title: 'أول قهوة معًا', message: 'وقتها لم أكن أعرف أن هذا الحديث القصير سيصبح بداية كل شيء جميل.' },
+        { title: 'أكثر ما أحبه فيكِ', message: 'ضحكتكِ التي تغير مزاج يومي كله في ثانية واحدة.' },
+        { title: 'وعد صغير', message: 'أن نحتفل بكل سنة قادمة بنفس الشغف وبذكريات أكثر.' }
+      ],
+      customButtons: [
+        { title: 'رسالة خاصة ليكي', message: 'عايزك تعرفي إن وجودك في حياتي من أجمل الحاجات اللي حصلتلي.' },
+        { title: 'افتحي لما تشتاقيلي', message: 'افتكري إن كل ذكرى حلوة بينا لسه عايشة في قلبي.' }
+      ],
+      photos: [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCyhToGy7VPOz8OLT_KKfkHH4ohbZrSR31kxglJmn8dPFXUmuYCd_tMkTz41NzIPs0OUgvn4u6eMe2gaUWz2EbJYBoqp7-q4ogdnbfdpllsVuWditXXlTgAD73MRJ7Usm1ITGDQT0FAnU4PYezRuJpXpQHKvZzRFzJynlE0KdWNF5sXlS11CkWs4qU68Oy1FerFaPz6dzv67XbYvvbU573OYnmcqK28orefixN4MHdZFC8MnQw', caption: 'أول عشاء احتفالًا بعيدنا الأول', date: '١٤ فبراير ٢٠٢٥' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDxiquEJ6cLXXsn2sxyTmFfiYFjxOLnirknx7HPO4Fu8pwvnDCnC7NR4qNeqDyHS7ZkGPCi6jR7uaJUc4eHaVptOEGZjXiOXBpOSuSXSalPs8GjGSienXxKokAlUvHHKprCMnvZmbwHik2Gk85-K6LDeywsvhYbUBNiUm95mgzrEP8AuFSOP8hBHmRBcq3HJSPh6Yy39PC8gQH-c0i1PV76SMLJFX5yAykz_4cQmLy6Ga_Xo295zfsB', caption: 'رسائلنا وذكرياتنا المكتوبة', date: '١٠ أغسطس ٢٠٢٥' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrA0OPbdCdEsArFNhMiVYc4fckejK2nG-Hp9BdiGkIXtMpJNmfcimC8eymrmGNeY9B85MH6NafIJ3u9UmEpIMkc9oNs8Id4PHp3TIJUF8mOHFN2feukZveFzHF0Bcd7ft-AMH6OlUJGeZZWYNTqxEQO9WRAgVdHdo7_IRT_QV7dLPkOcw0uq7L0TMWppIW8bHPa8v6g8w6RVfix7oNjNqxQnue3AD6fTuKLGVmUEegbTNys_-OU', caption: 'سهرة تحت النجوم على النيل', date: '٢٢ نوفمبر ٢٠٢٥' }
+      ],
+      finalMessage: 'شكرًا لأنكِ تجعلين كل يوم عادي يبدو كأنه عيد. كل سنة وأنتِ أجمل حكاياتي.',
+      finalButtonTitle: 'افتحي الرسالة الأخيرة'
+    };
+
+    const TPL_NAMES = {
+      royal: 'الحب الملكي',
+      dream: 'الحلم',
+      memories: 'ذكرياتنا',
+      minimal: 'البساطة'
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('demo') || params.get('template') || 'royal';
+    let demoTemplate = TPL_NAMES[requested] ? requested : 'royal';
+    let musicPlaying = false;
+    let musicCtx = null;
+    let musicOsc = null;
+    let musicTimer = null;
+    let voicePlaying = false;
+    let discoveredReasons = new Set();
+    let lightboxIdx = 0;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function readUserState() {
+      try {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#state=')) {
+          return JSON.parse(decodeURIComponent(hash.slice(7)));
+        }
+      } catch (e) {}
+      try {
+        const saved = localStorage.getItem('lovelink_gift_state');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return {};
+    }
+
+    function syncBackHref(el) {
+      const target = el.getAttribute('data-nav');
+      const state = readUserState();
+      if (state && Object.keys(state).length) {
+        el.href = target + '#state=' + encodeURIComponent(JSON.stringify(state));
+      } else {
+        el.href = target;
+      }
+    }
+
+    function chooseThisTemplate(el) {
+      const target = el.getAttribute('data-nav');
+      const state = readUserState();
+      state.templateId = demoTemplate;
+      try { localStorage.setItem('lovelink_gift_state', JSON.stringify(state)); } catch (e) {}
+      el.href = target + '#state=' + encodeURIComponent(JSON.stringify(state));
+    }
+
+    function createDemoToneWavDataUrl() {
+      const sampleRate = 8000;
+      const durationSec = 3;
+      const numSamples = sampleRate * durationSec;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (offset, s) => { for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+      const notes = [329.63, 392.0, 440.0, 523.25];
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const note = notes[Math.min(notes.length - 1, Math.floor(t / 0.75))];
+        const env = Math.sin(Math.PI * ((t % 0.75) / 0.75));
+        const sample = Math.sin(2 * Math.PI * note * t) * env * 0.25;
+        view.setInt16(44 + i * 2, Math.max(-32767, Math.min(32767, Math.floor(sample * 32767))), true);
+      }
+      let binary = '';
+      const bytes = new Uint8Array(buffer);
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return 'data:audio/wav;base64,' + btoa(binary);
+    }
+
+    function switchDemo(id) {
+      if (!TPL_NAMES[id]) return;
+      demoTemplate = id;
+      stopMusic();
+      renderDemo();
+    }
+
+    function toggleDemoPwd() {
+      const inp = document.getElementById('demo-pwd-input');
+      const eye = document.getElementById('demo-pwd-eye');
+      if (!inp) return;
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      if (eye) eye.textContent = isPwd ? 'visibility_off' : 'visibility';
+    }
+
+    function unlockDemoGate() {
+      const inp = document.getElementById('demo-pwd-input');
+      const err = document.getElementById('demo-pwd-err');
+      if (inp && inp.value.trim() !== DEMO_DATA.password) {
+        if (err) err.hidden = false;
+        return;
+      }
+      if (err) err.hidden = true;
+      document.getElementById('demo-gate').hidden = true;
+      const story = document.getElementById('demo-story');
+      story.hidden = false;
+      story.classList.add('animate-reveal');
+      initReveal();
+      updateDemoCounter();
+      initVoicePlayer();
+    }
+
+    function toggleJourneyDetail(idx) {
+      const el = document.getElementById('journey-detail-' + idx);
+      const icon = document.getElementById('journey-toggle-icon-' + idx);
+      if (!el) return;
+      el.hidden = !el.hidden;
+      if (icon) icon.textContent = el.hidden ? 'expand_more' : 'expand_less';
+    }
+
+    function revealLoveReason(idx, total) {
+      const card = document.getElementById('reason-card-' + idx);
+      if (!card) return;
+      const closedEl = card.querySelector('.reason-closed');
+      const openEl = card.querySelector('.reason-open');
+      if (closedEl && openEl && openEl.hidden) {
+        closedEl.hidden = true;
+        openEl.hidden = false;
+        openEl.classList.add('animate-reveal');
+        discoveredReasons.add(idx);
+        const lbl = document.getElementById('reasons-progress-lbl');
+        const bar = document.getElementById('reasons-progress-bar');
+        if (lbl) lbl.textContent = `اكتشفتي ${discoveredReasons.size.toLocaleString('ar-EG')} من ${total.toLocaleString('ar-EG')} أسباب`;
+        if (bar) bar.style.width = Math.round((discoveredReasons.size / Math.max(1, total)) * 100) + '%';
+      }
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function initVoicePlayer() {
+      const audio = document.getElementById('tp-voice-audio');
+      const durEl = document.getElementById('tp-voice-dur');
+      const curEl = document.getElementById('tp-voice-cur');
+      const fillEl = document.getElementById('tp-voice-fill');
+      const iconEl = document.getElementById('tp-voice-icon');
+      const waveEl = document.getElementById('tp-voice-wave');
+      if (!audio) return;
+      voicePlaying = false;
+      if (iconEl) iconEl.textContent = 'play_arrow';
+      if (waveEl) waveEl.classList.remove('voice-playing');
+
+      audio.onloadedmetadata = () => {
+        if (durEl) durEl.textContent = formatTime(audio.duration);
+      };
+      audio.ontimeupdate = () => {
+        if (curEl) curEl.textContent = formatTime(audio.currentTime);
+        if (fillEl && audio.duration) fillEl.style.width = ((audio.currentTime / audio.duration) * 100) + '%';
+      };
+      audio.onended = () => {
+        voicePlaying = false;
+        if (iconEl) iconEl.textContent = 'play_arrow';
+        if (waveEl) waveEl.classList.remove('voice-playing');
+        if (fillEl) fillEl.style.width = '0%';
+      };
+    }
+
+    function toggleVoicePlay() {
+      const audio = document.getElementById('tp-voice-audio');
+      const iconEl = document.getElementById('tp-voice-icon');
+      const waveEl = document.getElementById('tp-voice-wave');
+      if (!audio) return;
+      if (voicePlaying) {
+        audio.pause();
+        voicePlaying = false;
+        if (iconEl) iconEl.textContent = 'play_arrow';
+        if (waveEl) waveEl.classList.remove('voice-playing');
+      } else {
+        audio.play().catch(() => {});
+        voicePlaying = true;
+        if (iconEl) iconEl.textContent = 'pause';
+        if (waveEl) waveEl.classList.add('voice-playing');
+      }
+    }
+
+    function seekVoiceAudio(e) {
+      const audio = document.getElementById('tp-voice-audio');
+      if (!audio || !audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      if (musicOsc) { try { musicOsc.stop(); } catch (e) {} musicOsc = null; }
+    }
+
+    function toggleDemoMusic() {
+      const lbl = document.getElementById('demo-music-btn-lbl');
+      const icon = document.getElementById('demo-music-icon');
+      if (musicPlaying) {
+        stopMusic();
+        if (lbl) lbl.textContent = 'تشغيل اللحن';
+        if (icon) icon.textContent = 'music_note';
+        return;
+      }
+      musicPlaying = true;
+      if (lbl) lbl.textContent = 'إيقاف اللحن';
+      if (icon) icon.textContent = 'pause_circle';
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!musicCtx) musicCtx = new AudioCtx();
+        const notes = [261.63, 329.63, 392.0, 523.25];
+        let step = 0;
+        const playNote = () => {
+          if (!musicPlaying || !musicCtx) return;
+          const osc = musicCtx.createOscillator();
+          const gain = musicCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[step % notes.length];
+          gain.gain.setValueAtTime(0.03, musicCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, musicCtx.currentTime + 0.85);
+          osc.connect(gain);
+          gain.connect(musicCtx.destination);
+          osc.start();
+          osc.stop(musicCtx.currentTime + 0.9);
+          step++;
+        };
+        playNote();
+        musicTimer = setInterval(playNote, 950);
+      } catch (e) {}
+    }
+
+    function openCustomModal(idx) {
+      const btn = DEMO_DATA.customButtons[idx];
+      document.getElementById('demo-modal-title').textContent = btn.title;
+      document.getElementById('demo-modal-body').textContent = btn.message;
+      document.getElementById('demo-modal').hidden = false;
+    }
+
+    function closeModal() {
+      document.getElementById('demo-modal').hidden = true;
+    }
+
+    function openLightbox(idx) {
+      const photos = DEMO_DATA.photos;
+      lightboxIdx = (idx + photos.length) % photos.length;
+      const p = photos[lightboxIdx];
+      document.getElementById('lb-img').src = p.src;
+      document.getElementById('lb-img').alt = p.caption;
+      document.getElementById('lb-caption').textContent = p.caption;
+      document.getElementById('lb-date').textContent = p.date;
+      document.getElementById('lb-counter').textContent = `${(lightboxIdx + 1).toLocaleString('ar-EG')} / ${photos.length.toLocaleString('ar-EG')}`;
+      document.getElementById('lightbox-modal').hidden = false;
+    }
+
+    function stepLightbox(dir) {
+      openLightbox(lightboxIdx + dir);
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').hidden = true;
+    }
+
+    function revealDemoFinal() {
+      const box = document.getElementById('demo-final-box');
+      const btn = document.getElementById('demo-final-btn');
+      if (box) {
+        box.hidden = false;
+        box.classList.add('animate-reveal');
+      }
+      if (btn) btn.hidden = true;
+    }
+
+    function updateDemoCounter() {
+      const start = new Date(DEMO_DATA.firstMetDate);
+      const now = new Date();
+      let diffSec = Math.max(0, Math.floor((now - start) / 1000));
+      const months = Math.floor(diffSec / (30 * 24 * 3600));
+      diffSec -= months * 30 * 24 * 3600;
+      const days = Math.floor(diffSec / (24 * 3600));
+      diffSec -= days * 24 * 3600;
+      const hours = Math.floor(diffSec / 3600);
+      diffSec -= hours * 3600;
+      const mins = Math.floor(diffSec / 60);
+      const secs = diffSec % 60;
+      const map = { 'dc-m': months, 'dc-d': days, 'dc-h': hours, 'dc-min': mins, 'dc-s': secs };
+      Object.keys(map).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = map[id].toLocaleString('ar-EG');
+      });
+    }
+
+    function initReveal() {
+      const els = document.querySelectorAll('.reveal-scene');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+    }
+
+    function renderThemeDivider(tpl, label) {
+      if (tpl === 'royal') {
+        return `<div class="flex items-center justify-center gap-3 text-royal-gold/80 font-label text-label-sm"><span class="h-px w-10 bg-royal-gold/45"></span><span>&#9670; ${label} &#9670;</span><span class="h-px w-10 bg-royal-gold/45"></span></div>`;
+      }
+      if (tpl === 'dream') {
+        return `<span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-light-surface-container-lowest/80 border border-light-outline-variant text-light-primary font-label text-label-sm shadow-sm"><span class="material-symbols-outlined text-label-md" aria-hidden="true">auto_awesome</span>${label}</span>`;
+      }
+      if (tpl === 'memories') {
+        return `<span class="inline-block px-3 py-1 border border-dashed border-memories-ink/40 bg-light-surface-container-lowest/75 text-memories-ink font-hand text-title-md -rotate-1">${label}</span>`;
+      }
+      return `<span class="font-label text-label-sm tracking-widest text-light-on-surface-variant uppercase">${label}</span>`;
+    }
+
+    function renderGateScreen(tpl, heroImg) {
+      const sender = escapeHtml(DEMO_DATA.senderName);
+      const recipient = escapeHtml(DEMO_DATA.recipientName);
+      const welcome = escapeHtml(DEMO_DATA.welcomeMessage);
+
+      const pwdBlock = (inputClass, btnClass, labelClass) => `
+        <div class="w-full max-w-sm flex flex-col gap-gutter-sm pt-gutter-sm mx-auto">
+          <label for="demo-pwd-input" class="font-label text-label-md ${labelClass}">كلمة المرور التجريبية: 1402</label>
+          <div class="relative flex items-center">
+            <input id="demo-pwd-input" type="password" value="1402" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockDemoGate();}" class="w-full px-gutter-md py-gutter-md pl-11 ${inputClass}">
+            <button type="button" onclick="toggleDemoPwd()" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute left-3 text-light-on-surface-variant cursor-pointer">
+              <span id="demo-pwd-eye" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <p id="demo-pwd-err" hidden class="font-label text-label-sm text-light-error bg-light-surface-container-lowest/95 px-gutter-sm py-1 rounded">كلمة المرور غير صحيحة (التجريبية: 1402).</p>
+          <button type="button" onclick="unlockDemoGate()" class="mt-gutter-xs w-full px-gutter-xl py-gutter-md ${btnClass} font-label text-label-lg cursor-pointer">
+            افتحي هديتك
+          </button>
+        </div>
+      `;
+
+      if (tpl === 'royal') {
+        return `
+          <div class="relative min-h-[78vh] flex items-center justify-center p-gutter-lg md:p-section text-center overflow-hidden royal-spotlight bg-royal-wine text-light-on-primary">
+            <img src="${heroImg}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none">
+            <div class="relative z-10 max-w-xl w-full p-2 border border-royal-gold/45 rounded-lg bg-royal-wine/70 backdrop-blur-md shadow-2xl animate-reveal">
+              <div class="border border-royal-gold/75 rounded-md p-gutter-xl md:p-12 flex flex-col items-center gap-gutter-lg">
+                <span class="px-4 py-1 border border-royal-gold/50 text-royal-gold font-label text-label-sm">دعوة ملكية خاصة &bull; من ${sender} إلى ${recipient}</span>
+                <div class="w-16 h-16 rounded-full border-2 border-royal-gold bg-royal-burgundy flex items-center justify-center shadow-lg">
+                  <span class="material-symbols-outlined text-headline-md text-royal-gold" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+                </div>
+                <h1 class="font-royal text-display-lg-mobile md:text-headline-lg text-balance text-royal-gold">أهلًا بكِ يا ${recipient}</h1>
+                <p class="font-body text-body-lg text-light-on-primary/90 text-pretty leading-relaxed">${welcome}</p>
+                ${pwdBlock('rounded bg-light-surface-container-lowest text-light-on-surface border border-royal-gold/60 font-body text-body-lg text-center tracking-widest', 'rounded bg-royal-gold text-light-on-background hover:opacity-95 shadow-lg', 'text-royal-gold/90')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (tpl === 'dream') {
+        return `
+          <div class="relative min-h-[78vh] flex items-center justify-center p-gutter-lg md:p-section text-center overflow-hidden dream-glow dream-stars">
+            <img src="${heroImg}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none">
+            <div class="relative z-10 max-w-lg w-full bg-light-surface-container-lowest/80 backdrop-blur-xl p-gutter-xl md:p-12 rounded-t-[110px] rounded-b-[40px] border border-light-outline-variant shadow-2xl flex flex-col items-center gap-gutter-lg animate-reveal">
+              <span class="px-4 py-1 rounded-full bg-dream-pink text-light-primary font-label text-label-sm">حلم خاص من ${sender} إلى ${recipient}</span>
+              <span class="material-symbols-outlined text-headline-lg text-light-primary animate-float-slow" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">auto_awesome</span>
+              <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-balance text-light-on-surface">أهلًا بكِ يا ${recipient}</h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty leading-relaxed">${welcome}</p>
+              ${pwdBlock('rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-body-lg text-center tracking-widest', 'rounded-full bg-light-primary text-light-on-primary shadow-lg hover:bg-light-primary-container', 'text-light-on-surface-variant')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tpl === 'memories') {
+        return `
+          <div class="relative min-h-[78vh] flex items-center justify-center p-gutter-lg md:p-section text-center overflow-hidden theme-memories-bg text-memories-ink">
+            <img src="${heroImg}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-15 sepia pointer-events-none">
+            <div class="relative z-10 max-w-xl w-full bg-light-surface-container-lowest p-gutter-xl md:p-12 border border-memories-ink/25 shadow-xl flex flex-col items-center gap-gutter-lg animate-reveal">
+              <div class="washi-tape"></div>
+              <div class="w-full flex items-center justify-between border-b border-dashed border-memories-ink/25 pb-3 font-label text-label-sm text-memories-ink/75">
+                <span>بطاقة بريدية خاصة</span>
+                <span>من: ${sender}</span>
+              </div>
+              <h1 class="font-hand text-display-lg-mobile md:text-headline-lg text-balance text-memories-ink">أهلًا بكِ يا ${recipient}</h1>
+              <p class="font-body text-body-lg text-memories-ink/85 text-pretty leading-relaxed ruled-paper px-4 py-2 w-full">${welcome}</p>
+              ${pwdBlock('rounded-sm bg-vintage-paper/60 text-memories-ink border border-memories-ink/35 font-body text-body-lg text-center tracking-widest', 'rounded-sm bg-memories-ink text-vintage-paper hover:opacity-90 shadow-md', 'text-memories-ink/80')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative min-h-[78vh] grid grid-cols-1 md:grid-cols-12 bg-minimal-cream text-light-on-surface">
+          <div class="md:col-span-5 relative min-h-[240px] md:min-h-full overflow-hidden border-b md:border-b-0 md:border-l border-minimal-stone">
+            <img src="${heroImg}" alt="" class="w-full h-full object-cover">
+          </div>
+          <div class="md:col-span-7 flex flex-col justify-center p-gutter-xl md:p-14 gap-gutter-lg text-right animate-reveal">
+            <span class="font-label text-label-sm text-light-on-surface-variant border-b border-minimal-stone pb-3">من ${sender} &larr; إلى ${recipient}</span>
+            <h1 class="font-display text-display-lg-mobile md:text-headline-lg text-balance">أهلًا بكِ يا ${recipient}</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty leading-relaxed">${welcome}</p>
+            <div class="w-full">
+              ${pwdBlock('rounded-none bg-light-surface-container-lowest text-light-on-surface border-0 border-b border-light-on-surface font-body text-body-lg text-right tracking-widest', 'rounded-none bg-light-on-surface text-minimal-cream hover:opacity-90', 'text-light-on-surface-variant text-right block')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDemo() {
+      discoveredReasons = new Set();
+      document.querySelectorAll('.pt-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-pt') === demoTemplate;
+        btn.className = 'pt-btn px-gutter-md py-1.5 rounded-full font-label text-label-sm cursor-pointer whitespace-nowrap transition-colors ' +
+          (isCurrent ? 'bg-light-primary text-light-on-primary shadow-sm' : 'text-light-on-surface-variant hover:text-light-on-surface');
+      });
+
+      const badgeEl = document.getElementById('tp-badge');
+      if (badgeEl) {
+        badgeEl.innerHTML = `<span class="material-symbols-outlined text-title-sm" aria-hidden="true">visibility</span><span>معاينة تجريبية لقالب «${TPL_NAMES[demoTemplate]}» &bull; لن تؤثر على بياناتك</span>`;
+      }
+
+      const tpl = demoTemplate;
+      const isRoyal = tpl === 'royal';
+      const isDream = tpl === 'dream';
+      const isMemories = tpl === 'memories';
+      const isMinimal = tpl === 'minimal';
+
+      const frame = document.getElementById('gift-frame');
+      if (isRoyal) frame.className = 'theme-royal rounded-lg border border-royal-gold/60 bg-royal-wine text-light-on-primary overflow-hidden shadow-2xl relative';
+      else if (isDream) frame.className = 'theme-dream dream-stars rounded-3xl border border-light-outline-variant bg-gradient-to-b from-dream-pink via-dream-ivory to-dream-lavender text-light-on-surface overflow-hidden shadow-xl relative';
+      else if (isMemories) frame.className = 'theme-memories rounded-sm border border-memories-ink/30 bg-vintage-paper theme-memories-bg text-memories-ink overflow-hidden shadow-lg relative';
+      else frame.className = 'theme-minimal rounded-none border border-minimal-stone bg-minimal-cream text-light-on-surface overflow-hidden shadow-sm relative';
+
+      const accentBtn = isRoyal
+        ? 'bg-royal-gold text-light-on-background rounded hover:opacity-95 shadow-lg'
+        : isDream
+          ? 'bg-light-primary text-light-on-primary rounded-full shadow-lg hover:bg-light-primary-container'
+          : isMemories
+            ? 'bg-memories-ink text-vintage-paper rounded-sm shadow-md'
+            : 'bg-light-on-surface text-minimal-cream rounded-none hover:opacity-90';
+
+      const headingClass = isRoyal ? 'font-royal text-royal-gold' : isMemories ? 'font-hand text-memories-ink' : 'font-headline';
+      const secBorder = isRoyal ? 'border-b border-royal-gold/25' : isDream ? 'border-b border-light-outline-variant/40' : isMemories ? 'border-b border-dashed border-memories-ink/25' : 'border-b border-minimal-stone';
+
+      const cardFront = isRoyal
+        ? 'rounded-lg border border-royal-gold/55 bg-royal-burgundy text-light-on-primary shadow-xl'
+        : isDream
+          ? 'rounded-3xl bg-light-surface-container-lowest/85 backdrop-blur text-light-on-surface border border-light-outline-variant shadow-md'
+          : isMemories
+            ? 'rounded-sm bg-light-surface-container-lowest text-memories-ink border border-dashed border-memories-ink/35 shadow-md'
+            : 'rounded-none bg-light-surface-container-lowest text-light-on-surface border border-minimal-stone';
+
+      const cardBack = isRoyal
+        ? 'rounded-lg border border-royal-gold bg-royal-gold text-light-on-background shadow-xl'
+        : isDream
+          ? 'rounded-3xl bg-light-primary text-light-on-primary shadow-lg'
+          : isMemories
+            ? 'rounded-sm bg-memories-ink text-vintage-paper'
+            : 'rounded-none bg-light-on-surface text-minimal-cream';
+
+      const heroImg = isDream ? 'https://lh3.googleusercontent.com/aida/ALJJyrA0OPbdCdEsArFNhMiVYc4fckejK2nG-Hp9BdiGkIXtMpJNmfcimC8eymrmGNeY9B85MH6NafIJ3u9UmEpIMkc9oNs8Id4PHp3TIJUF8mOHFN2feukZveFzHF0Bcd7ft-AMH6OlUJGeZZWYNTqxEQO9WRAgVdHdo7_IRT_QV7dLPkOcw0uq7L0TMWppIW8bHPa8v6g8w6RVfix7oNjNqxQnue3AD6fTuKLGVmUEegbTNys_-OU' : isMemories ? 'https://lh3.googleusercontent.com/aida/ALJJyrDxiquEJ6cLXXsn2sxyTmFfiYFjxOLnirknx7HPO4Fu8pwvnDCnC7NR4qNeqDyHS7ZkGPCi6jR7uaJUc4eHaVptOEGZjXiOXBpOSuSXSalPs8GjGSienXxKokAlUvHHKprCMnvZmbwHik2Gk85-K6LDeywsvhYbUBNiUm95mgzrEP8AuFSOP8hBHmRBcq3HJSPh6Yy39PC8gQH-c0i1PV76SMLJFX5yAykz_4cQmLy6Ga_Xo295zfsB' : isMinimal ? 'https://lh3.googleusercontent.com/aida/ALJJyrAuPaCGTt8g9xv0wTY2rEBM9LciQQ2HkKgfQWAdInJT6MDNENjOImdvkdpiq14qY7ZUBo5CzsFsSM1u252jsFSQULPqPqfH8yr6WgvBoNn6dOByrVbu8M34Af7leyy-OTEqwLAfnxO2wEoj_D7DO76EpBPkAAEh_dOKDv46XyrxnE3VnKuYMGHbcDa3RiG6J1tFMNR5QS8a_80bZ3Wt0T106UEOLxFviMJBSOZkGfOP5vKphpMSWw' : 'https://lh3.googleusercontent.com/aida/ALJJyrCyhToGy7VPOz8OLT_KKfkHH4ohbZrSR31kxglJmn8dPFXUmuYCd_tMkTz41NzIPs0OUgvn4u6eMe2gaUWz2EbJYBoqp7-q4ogdnbfdpllsVuWditXXlTgAD73MRJ7Usm1ITGDQT0FAnU4PYezRuJpXpQHKvZzRFzJynlE0KdWNF5sXlS11CkWs4qU68Oy1FerFaPz6dzv67XbYvvbU573OYnmcqK28orefixN4MHdZFC8MnQw';
+      const waveHeights = [35, 65, 90, 50, 80, 100, 60, 40, 85, 95, 55, 70, 45, 90, 65, 50, 80, 40];
+      const resolvedVoiceSrc = createDemoToneWavDataUrl();
+
+      const musicChip = `
+        <button type="button" onclick="toggleDemoMusic()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs ${isRoyal ? 'rounded border border-royal-gold/50 bg-royal-burgundy/80 text-royal-gold' : isDream ? 'rounded-full bg-light-surface-container-lowest/90 text-light-on-surface shadow-sm' : isMemories ? 'rounded-sm bg-light-surface-container-lowest border border-memories-ink/30 text-memories-ink' : 'border border-minimal-stone bg-light-surface-container-lowest text-light-on-surface'} font-label text-label-sm cursor-pointer">
+          <span id="demo-music-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+          <span id="demo-music-btn-lbl">تشغيل اللحن</span>
+          <span class="opacity-70">(${DEMO_DATA.musicLabel})</span>
+        </button>
+      `;
+
+      const gate = document.getElementById('demo-gate');
+      const story = document.getElementById('demo-story');
+      gate.hidden = false;
+      story.hidden = true;
+      gate.innerHTML = renderGateScreen(tpl, heroImg);
+
+      let heroHtml = '';
+      if (isRoyal) {
+        heroHtml = `
+          <section class="relative min-h-[74vh] flex items-center justify-center p-gutter-lg md:p-section overflow-hidden royal-spotlight ${secBorder}">
+            <img src="${heroImg}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none">
+            <div class="relative z-10 max-w-3xl w-full p-2 border border-royal-gold/40 rounded-lg royal-double-frame bg-royal-wine/75 backdrop-blur-sm text-center">
+              <div class="border border-royal-gold/65 rounded-md p-gutter-xl md:p-12 flex flex-col items-center gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+                  <span class="px-4 py-1 border border-royal-gold/50 text-royal-gold font-label text-label-sm">من ${DEMO_DATA.senderName} إلى ${DEMO_DATA.recipientName}</span>
+                  ${musicChip}
+                </div>
+                <h2 class="font-royal text-display-lg-mobile md:text-display-lg text-royal-gold text-balance">حكايتنا يا ${DEMO_DATA.recipientName}</h2>
+                <p class="font-body text-body-lg text-light-on-primary/90 text-pretty leading-relaxed max-w-xl">${DEMO_DATA.welcomeMessage}</p>
+                <a href="#demo-body-start" class="mt-gutter-md inline-flex flex-col items-center gap-1 font-label text-label-md text-royal-gold/90 hover:text-royal-gold">
+                  <span>اسحبي لأسفل لاكتشاف هديتك</span>
+                  <span class="material-symbols-outlined text-headline-sm animate-bounce" aria-hidden="true">keyboard_arrow_down</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        `;
+      } else if (isDream) {
+        heroHtml = `
+          <section class="relative min-h-[74vh] flex flex-col items-center justify-center text-center p-gutter-xl md:p-section overflow-hidden dream-glow ${secBorder}">
+            <div class="relative z-10 max-w-2xl flex flex-col items-center gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+                <span class="px-4 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-sm shadow-sm">من ${DEMO_DATA.senderName} إلى ${DEMO_DATA.recipientName}</span>
+                ${musicChip}
+              </div>
+              <div class="w-44 h-56 md:w-52 md:h-64 rounded-t-full rounded-b-3xl overflow-hidden border-4 border-light-surface-container-lowest shadow-xl animate-float-slow">
+                <img src="${heroImg}" alt="" class="w-full h-full object-cover">
+              </div>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-balance">حكايتنا يا ${DEMO_DATA.recipientName}</h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty leading-relaxed">${DEMO_DATA.welcomeMessage}</p>
+              <a href="#demo-body-start" class="mt-gutter-sm inline-flex flex-col items-center gap-1 font-label text-label-md text-light-primary">
+                <span>اسحبي لأسفل لاكتشاف هديتك</span>
+                <span class="material-symbols-outlined text-headline-sm animate-bounce" aria-hidden="true">keyboard_arrow_down</span>
+              </a>
+            </div>
+          </section>
+        `;
+      } else if (isMemories) {
+        heroHtml = `
+          <section class="relative min-h-[72vh] flex items-center justify-center p-gutter-xl md:p-section overflow-hidden ${secBorder}">
+            <div class="relative z-10 max-w-4xl w-full grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+              <div class="md:col-span-5 flex justify-center">
+                <div class="relative bg-light-surface-container-lowest p-3 pb-8 border border-memories-ink/20 shadow-xl -rotate-2 max-w-xs w-full">
+                  <div class="washi-tape"></div>
+                  <img src="${heroImg}" alt="" class="w-full h-64 object-cover sepia-[0.15]">
+                  <div class="pt-3 text-center font-hand text-title-md text-memories-ink">دفتر ذكرياتنا</div>
+                </div>
+              </div>
+              <div class="md:col-span-7 flex flex-col items-start text-right gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="px-3 py-1 border border-dashed border-memories-ink/40 bg-light-surface-container-lowest/80 font-label text-label-sm">من ${DEMO_DATA.senderName} إلى ${DEMO_DATA.recipientName}</span>
+                  ${musicChip}
+                </div>
+                <h2 class="font-hand text-display-lg-mobile md:text-display-lg text-memories-ink text-balance">حكايتنا يا ${DEMO_DATA.recipientName}</h2>
+                <p class="font-body text-body-lg text-memories-ink/85 text-pretty leading-relaxed">${DEMO_DATA.welcomeMessage}</p>
+                <a href="#demo-body-start" class="mt-gutter-sm inline-flex items-center gap-2 font-label text-label-md text-memories-ink underline underline-offset-4">
+                  <span>اقلبي الصفحة لأسفل</span>
+                  <span class="material-symbols-outlined text-title-md animate-bounce" aria-hidden="true">keyboard_arrow_down</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        `;
+      } else {
+        heroHtml = `
+          <section class="grid grid-cols-1 md:grid-cols-12 min-h-[70vh] ${secBorder}">
+            <div class="md:col-span-7 p-gutter-xl md:p-14 flex flex-col justify-between gap-gutter-lg text-right">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-minimal-stone pb-4">
+                <span class="font-label text-label-sm text-light-on-surface-variant">من ${DEMO_DATA.senderName} &larr; إلى ${DEMO_DATA.recipientName}</span>
+                ${musicChip}
+              </div>
+              <div class="flex flex-col gap-gutter-md my-auto">
+                <span class="font-label text-label-sm text-light-on-surface-variant">٠٠ &bull; المقدمة</span>
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg text-balance">حكايتنا يا ${DEMO_DATA.recipientName}</h2>
+                <p class="font-body text-body-lg text-light-on-surface-variant text-pretty leading-relaxed max-w-xl">${DEMO_DATA.welcomeMessage}</p>
+              </div>
+              <a href="#demo-body-start" class="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface border-t border-minimal-stone pt-4">
+                <span>اسحبي لأسفل لاكتشاف هديتك</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">south</span>
+              </a>
+            </div>
+            <div class="md:col-span-5 relative min-h-[260px] md:min-h-full border-t md:border-t-0 md:border-r border-minimal-stone">
+              <img src="${heroImg}" alt="" class="w-full h-full object-cover">
+            </div>
+          </section>
+        `;
+      }
+
+      story.innerHTML = `
+        ${heroHtml}
+        <div id="demo-body-start"></div>
+
+        <!-- العداد الحي -->
+        <section class="reveal-scene p-gutter-xl md:p-section flex flex-col items-center text-center gap-gutter-lg ${secBorder} ${isRoyal ? 'royal-spotlight' : ''}">
+          ${renderThemeDivider(tpl, 'الفصل الأول • البداية')}
+          <h2 class="${headingClass} text-headline-md md:text-headline-lg text-balance max-w-2xl">
+            من يوم ما اتقابلنا في ١٤ فبراير ٢٠٢٥، بدأت حكاية مختلفة.
+          </h2>
+          <div class="grid grid-cols-5 ${isMinimal ? 'gap-0 border border-minimal-stone divide-x divide-x-reverse divide-minimal-stone bg-light-surface-container-lowest' : 'gap-gutter-xs sm:gap-gutter-md'} w-full max-w-2xl">
+            ${[
+              { id: 'dc-m', lbl: 'شهر' },
+              { id: 'dc-d', lbl: 'يوم' },
+              { id: 'dc-h', lbl: 'ساعة' },
+              { id: 'dc-min', lbl: 'دقيقة' },
+              { id: 'dc-s', lbl: 'ثانية' }
+            ].map(u => `
+              <div class="${isRoyal ? 'p-gutter-sm md:p-gutter-md rounded-lg bg-royal-burgundy/75 border border-royal-gold/45 text-light-on-primary' : isDream ? 'p-gutter-sm md:p-gutter-md rounded-2xl bg-light-surface-container-lowest/90 border border-light-outline-variant shadow-sm' : isMemories ? 'p-gutter-sm md:p-gutter-md rounded-sm bg-light-surface-container-lowest border border-dashed border-memories-ink/35 shadow-sm' : 'p-gutter-sm md:p-gutter-md bg-light-surface-container-lowest'}">
+                <div id="${u.id}" class="${isRoyal ? 'font-royal text-royal-gold' : 'font-headline text-light-primary'} text-headline-sm md:text-headline-lg tabular-nums">٠</div>
+                <div class="font-label text-label-sm opacity-80">${u.lbl}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- ١. رحلتنا مع بعض -->
+        <section class="reveal-scene p-gutter-xl md:p-section flex flex-col gap-gutter-xl ${secBorder}">
+          <div class="text-center flex flex-col items-center gap-gutter-xs">
+            ${renderThemeDivider(tpl, 'فصول قصتنا')}
+            <h2 class="${headingClass} text-headline-md md:text-headline-lg">رحلتنا مع بعض</h2>
+          </div>
+
+          ${isMinimal ? `
+            <div class="max-w-4xl mx-auto w-full border-t border-minimal-stone">
+              ${DEMO_DATA.journeyMemories.map((m, idx) => `
+                <article class="reveal-scene grid grid-cols-1 md:grid-cols-12 gap-gutter-md py-gutter-lg border-b border-minimal-stone items-start">
+                  <div class="md:col-span-2 font-label text-label-md text-light-on-surface-variant tabular-nums">
+                    ${String(idx + 1).padStart(2, '0')} &mdash; ${escapeHtml(m.date)}
+                  </div>
+                  <div class="md:col-span-6 flex flex-col gap-gutter-xs">
+                    <h3 class="font-headline text-headline-sm">${escapeHtml(m.title)}</h3>
+                    <p id="journey-detail-${idx}" class="font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty">${escapeHtml(m.description)}</p>
+                    <button type="button" onclick="toggleJourneyDetail(${idx})" class="self-start inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface cursor-pointer pt-1">
+                      <span>إخفاء / إظهار التفاصيل</span>
+                      <span id="journey-toggle-icon-${idx}" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_less</span>
+                    </button>
+                  </div>
+                  <div class="md:col-span-4">
+                    <img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.title)}" class="w-full h-44 object-cover border border-minimal-stone">
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="relative max-w-3xl mx-auto w-full pr-8 sm:pr-10 flex flex-col gap-gutter-xl">
+              <div class="absolute top-2 bottom-2 right-3 sm:right-4 w-0.5 ${isRoyal ? 'bg-royal-gold/55' : isDream ? 'border-r-2 border-dashed border-light-primary/35 bg-transparent' : 'bg-memories-ink/30'}" aria-hidden="true"></div>
+              ${DEMO_DATA.journeyMemories.map((m, idx) => `
+                <article class="reveal-scene relative ${isMemories ? (idx % 2 === 0 ? 'md:-rotate-1' : 'md:rotate-1') : ''} ${isDream ? (idx % 2 === 1 ? 'md:mr-6' : 'md:ml-6') : ''}">
+                  <span class="absolute -right-8 sm:-right-10 top-5 w-6 h-6 sm:w-8 sm:h-8 ${isRoyal ? 'rotate-45 rounded-sm bg-royal-gold text-light-on-background' : isDream ? 'rounded-full bg-light-primary text-light-on-primary' : 'rounded-sm bg-memories-ink text-vintage-paper'} flex items-center justify-center font-label text-label-sm shadow-md">
+                    <span class="${isRoyal ? '-rotate-45' : ''}">${(idx + 1).toLocaleString('ar-EG')}</span>
+                  </span>
+
+                  <div class="${isRoyal ? 'bg-royal-burgundy/65 border border-royal-gold/45 rounded-lg' : isDream ? 'bg-light-surface-container-lowest/85 backdrop-blur rounded-3xl border border-light-outline-variant shadow-md' : 'bg-light-surface-container-lowest rounded-sm border border-memories-ink/25 shadow-md'} overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-12">
+                      <div class="md:col-span-5 ${isMemories ? 'p-2 bg-light-surface-container-lowest' : ''}">
+                        <img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.title)}" class="w-full h-52 md:h-full object-cover ${isDream ? 'rounded-2xl' : ''}">
+                      </div>
+                      <div class="md:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+                        <div class="flex flex-col gap-gutter-xs">
+                          <span class="font-label text-label-sm ${isRoyal ? 'text-royal-gold' : 'text-light-primary'}">${escapeHtml(m.date)}</span>
+                          <h3 class="${isRoyal ? 'font-royal text-royal-gold' : isMemories ? 'font-hand text-memories-ink' : 'font-headline'} text-headline-sm">${escapeHtml(m.title)}</h3>
+                          <p id="journey-detail-${idx}" class="font-body text-body-md opacity-90 leading-relaxed text-pretty">${escapeHtml(m.description)}</p>
+                        </div>
+                        <button type="button" onclick="toggleJourneyDetail(${idx})" class="self-start inline-flex items-center gap-1 font-label text-label-sm opacity-80 hover:opacity-100 cursor-pointer">
+                          <span>إخفاء / إظهار التفاصيل</span>
+                          <span id="journey-toggle-icon-${idx}" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_less</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `}
+        </section>
+
+        <!-- ٢. حاجات بحبها فيكي -->
+        <section class="reveal-scene p-gutter-xl md:p-section flex flex-col gap-gutter-lg ${secBorder}">
+          <div class="text-center flex flex-col items-center gap-gutter-sm">
+            ${renderThemeDivider(tpl, 'أسباب من القلب')}
+            <h2 class="${headingClass} text-headline-md md:text-headline-lg">تعرفي إيه أكتر حاجة بحبها فيكي؟</h2>
+            <div class="flex flex-col items-center gap-gutter-xs w-full max-w-xs">
+              <span id="reasons-progress-lbl" class="font-label text-label-sm opacity-85">اكتشفتي ٠ من ${DEMO_DATA.loveReasons.length.toLocaleString('ar-EG')} أسباب</span>
+              <div class="w-full h-2 ${isMinimal ? 'rounded-none' : 'rounded-full'} bg-light-outline-variant/40 overflow-hidden">
+                <div id="reasons-progress-bar" class="h-full transition-all duration-500 ${isRoyal ? 'bg-royal-gold' : isMemories ? 'bg-memories-ink' : 'bg-light-primary'}" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg max-w-4xl mx-auto w-full">
+            ${DEMO_DATA.loveReasons.map((r, idx) => `
+              <button
+                type="button"
+                id="reason-card-${idx}"
+                onclick="revealLoveReason(${idx}, ${DEMO_DATA.loveReasons.length})"
+                class="text-right p-gutter-lg min-h-[150px] flex flex-col justify-center cursor-pointer transition-transform hover:-translate-y-0.5 ${cardFront}"
+              >
+                <div class="reason-closed flex flex-col items-center justify-center text-center gap-gutter-xs py-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md ${isRoyal ? 'text-royal-gold' : isMemories ? 'text-memories-ink' : 'text-light-primary'}" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">${isDream ? 'auto_awesome' : isMinimal ? 'add' : 'mark_email_unread'}</span>
+                  <span class="${isRoyal ? 'font-royal text-royal-gold' : 'font-headline'} text-headline-sm">سبب رقم ${(idx + 1).toLocaleString('ar-EG')}</span>
+                  <span class="font-label text-label-sm opacity-75">اضغطي لفتح الظرف</span>
+                </div>
+                <div class="reason-open flex flex-col gap-gutter-xs" hidden>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-title-lg ${isRoyal ? 'text-royal-gold' : isMemories ? 'text-memories-ink' : 'text-light-primary'}" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">${escapeHtml(r.icon)}</span>
+                    <h3 class="${isRoyal ? 'font-royal text-royal-gold' : 'font-headline'} text-headline-sm">${escapeHtml(r.title)}</h3>
+                  </div>
+                  <p class="font-body text-body-md opacity-90 leading-relaxed text-pretty">${escapeHtml(r.description)}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- ٣. اسمعي حاجة مني -->
+        <section class="reveal-scene p-gutter-xl md:p-section flex flex-col items-center gap-gutter-lg ${secBorder}">
+          <div class="text-center flex flex-col items-center gap-gutter-xs">
+            ${renderThemeDivider(tpl, 'بصوتي ليكي')}
+            <h2 class="${headingClass} text-headline-md md:text-headline-lg">اسمعي حاجة مني</h2>
+          </div>
+
+          <div class="max-w-xl w-full p-gutter-xl ${isRoyal ? 'bg-royal-burgundy/65 border border-royal-gold/55 rounded-lg' : isDream ? 'bg-light-surface-container-lowest/90 backdrop-blur rounded-3xl border border-light-outline-variant shadow-lg' : isMemories ? 'bg-light-surface-container-lowest border border-dashed border-memories-ink/35 rounded-sm shadow-md' : 'bg-light-surface-container-lowest border border-minimal-stone rounded-none'} flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1 text-center">
+              <h3 class="${isRoyal ? 'font-royal text-royal-gold' : 'font-headline'} text-headline-sm">${escapeHtml(DEMO_DATA.voiceMessage.title)}</h3>
+              <p class="font-body text-body-md opacity-85 text-pretty">${escapeHtml(DEMO_DATA.voiceMessage.description)}</p>
+            </div>
+
+            <div class="flex items-center gap-gutter-md pt-gutter-xs">
+              <button type="button" onclick="toggleVoicePlay()" aria-label="تشغيل أو إيقاف الرسالة الصوتية" class="w-14 h-14 ${isMinimal ? 'rounded-none' : 'rounded-full'} ${accentBtn} flex items-center justify-center shrink-0 cursor-pointer">
+                <span id="tp-voice-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+              </button>
+
+              <div class="flex-1 flex flex-col gap-gutter-xs min-w-0">
+                <div id="tp-voice-wave" class="h-9 flex items-center justify-between gap-1 px-1" aria-hidden="true">
+                  ${waveHeights.map(h => `<span class="wave-bar flex-1 ${isMinimal ? 'rounded-none' : 'rounded-full'} ${isRoyal ? 'bg-royal-gold' : isMemories ? 'bg-memories-ink' : 'bg-light-primary'}" style="height: ${h}%;"></span>`).join('')}
+                </div>
+
+                <div onclick="seekVoiceAudio(event)" class="w-full h-2 ${isMinimal ? 'rounded-none' : 'rounded-full'} bg-light-outline-variant/40 overflow-hidden cursor-pointer" dir="ltr">
+                  <div id="tp-voice-fill" class="h-full ${isRoyal ? 'bg-royal-gold' : isMemories ? 'bg-memories-ink' : 'bg-light-primary'} transition-all" style="width: 0%;"></div>
+                </div>
+
+                <div class="flex items-center justify-between font-label text-label-sm opacity-80 tabular-nums" dir="ltr">
+                  <span id="tp-voice-cur">00:00</span>
+                  <span id="tp-voice-dur">00:03</span>
+                </div>
+              </div>
+            </div>
+
+            <audio id="tp-voice-audio" preload="metadata" src="${resolvedVoiceSrc}" hidden></audio>
+          </div>
+        </section>
+
+        <!-- كلام من القلب -->
+        <section class="reveal-scene p-gutter-xl md:p-section flex flex-col gap-gutter-xl ${secBorder}">
+          <div class="text-center">${renderThemeDivider(tpl, 'كلام من القلب')}</div>
+          <div class="flex flex-col gap-gutter-lg max-w-3xl mx-auto w-full">
+            ${DEMO_DATA.textSections.map(t => `
+              <div class="reveal-scene p-gutter-xl ${isRoyal ? 'border-r-2 border-royal-gold bg-royal-burgundy/45 rounded-l-lg' : isDream ? 'bg-light-surface-container-lowest/80 backdrop-blur rounded-3xl border border-light-outline-variant shadow-sm' : isMemories ? 'ruled-paper border border-memories-ink/25 shadow-sm' : 'border-t border-b border-minimal-stone bg-light-surface-container-lowest'}">
+                <h3 class="${isRoyal ? 'font-royal text-royal-gold' : isMemories ? 'font-hand text-memories-ink' : 'font-headline text-light-primary'} text-headline-md mb-gutter-sm">${escapeHtml(t.title)}</h3>
+                <p class="font-body text-body-lg opacity-90 text-pretty leading-relaxed">${escapeHtml(t.content)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- رسائل صغيرة -->
+        <section class="reveal-scene p-gutter-xl md:p-section flex flex-col gap-gutter-lg ${secBorder}">
+          <div class="text-center flex flex-col items-center gap-gutter-xs">
+            ${renderThemeDivider(tpl, 'رسائل صغيرة')}
+            <h2 class="${headingClass} text-headline-md md:text-headline-lg">اضغطي على كل بطاقة لتقرئي ما بداخلها</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            ${DEMO_DATA.cards.map((c, idx) => `
+              <div class="flip-card cursor-pointer ${isMemories && idx % 2 === 0 ? 'md:-rotate-1' : isMemories ? 'md:rotate-1' : ''}" onclick="this.classList.toggle('flipped')" role="button" tabindex="0">
+                <div class="flip-inner">
+                  <div class="flip-face flip-front ${cardFront} p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-headline-md ${isRoyal ? 'text-royal-gold' : isMemories ? 'text-memories-ink' : 'text-light-primary'}" aria-hidden="true">mail</span>
+                    <h3 class="${isRoyal ? 'font-royal text-royal-gold' : 'font-headline'} text-headline-sm">${escapeHtml(c.title)}</h3>
+                    <span class="font-label text-label-sm opacity-70">اضغطي للفتح</span>
+                  </div>
+                  <div class="flip-face flip-back ${cardBack} p-gutter-lg flex items-center justify-center text-center">
+                    <p class="font-body text-body-md leading-relaxed">${escapeHtml(c.message)}</p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- رسائل مخفية ليكي -->
+        <section class="reveal-scene p-gutter-xl md:p-section flex flex-col gap-gutter-lg ${secBorder} text-center">
+          <div class="flex flex-col items-center gap-gutter-xs">
+            ${renderThemeDivider(tpl, 'مفاجآت صغيرة')}
+            <h2 class="${headingClass} text-headline-md md:text-headline-lg">رسائل مخفية ليكي</h2>
+          </div>
+          <div class="flex flex-wrap justify-center gap-gutter-md">
+            ${DEMO_DATA.customButtons.map((b, i) => `
+              <button type="button" onclick="openCustomModal(${i})" class="px-gutter-xl py-gutter-md ${accentBtn} font-label text-label-lg cursor-pointer transition-transform hover:-translate-y-0.5">${escapeHtml(b.title)}</button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- ألبوم ذكرياتنا -->
+        <section class="reveal-scene p-gutter-xl md:p-section flex flex-col gap-gutter-lg ${secBorder}">
+          <div class="text-center flex flex-col items-center gap-gutter-xs">
+            ${renderThemeDivider(tpl, 'لحظاتنا بالصور')}
+            <h2 class="${headingClass} text-headline-md md:text-headline-lg">ألبوم ذكرياتنا</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            ${DEMO_DATA.photos.map((p, idx) => `
+              <figure onclick="openLightbox(${idx})" class="relative ${isRoyal ? 'bg-royal-burgundy/80 text-light-on-primary p-2 border border-royal-gold/55 rounded-lg' : isDream ? 'bg-light-surface-container-lowest text-light-on-surface p-2 rounded-3xl border border-light-outline-variant' : isMemories ? 'bg-light-surface-container-lowest text-memories-ink p-3 pb-6 border border-memories-ink/25 rounded-sm ' + (idx % 2 === 0 ? '-rotate-2' : 'rotate-1') : 'bg-light-surface-container-lowest text-light-on-surface border border-minimal-stone rounded-none'} flex flex-col gap-gutter-sm cursor-pointer shadow-md transition-transform hover:-translate-y-1">
+                ${isMemories ? '<div class="washi-tape"></div>' : ''}
+                <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption)}" class="w-full h-52 object-cover ${isDream ? 'rounded-2xl' : isRoyal ? 'rounded' : ''}">
+                <figcaption class="px-gutter-sm pb-gutter-sm">
+                  <div class="${isMemories ? 'font-hand text-title-lg' : 'font-title text-title-md'}">${escapeHtml(p.caption)}</div>
+                  <div class="font-label text-label-sm opacity-75">${escapeHtml(p.date)}</div>
+                </figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- النهاية -->
+        <section class="reveal-scene p-section text-center flex flex-col items-center gap-gutter-lg ${isRoyal ? 'royal-spotlight' : ''}">
+          ${renderThemeDivider(tpl, 'الفصل الأخير')}
+          <button id="demo-final-btn" type="button" onclick="revealDemoFinal()" class="px-gutter-xl py-gutter-md ${accentBtn} font-label text-label-lg cursor-pointer transition-transform hover:scale-[1.03]">
+            ${escapeHtml(DEMO_DATA.finalButtonTitle)}
+          </button>
+
+          <div id="demo-final-box" hidden class="max-w-2xl w-full p-gutter-xl md:p-12 ${isRoyal ? 'rounded-lg border-2 border-royal-gold/70 bg-royal-burgundy/75 text-light-on-primary' : isDream ? 'rounded-3xl bg-light-surface-container-lowest/90 backdrop-blur border border-light-outline-variant text-light-on-surface' : isMemories ? 'rounded-sm ruled-paper border border-memories-ink/30 text-memories-ink' : 'rounded-none bg-light-surface-container-lowest border border-minimal-stone text-light-on-surface'} shadow-2xl flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-lg ${isRoyal ? 'text-royal-gold' : isMemories ? 'text-memories-ink' : 'text-light-primary'}" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+            <p class="font-body text-body-lg md:text-headline-sm leading-relaxed text-pretty">
+              ${escapeHtml(DEMO_DATA.finalMessage)}
+            </p>
+            <span class="font-label text-label-md opacity-80 pt-gutter-sm">— ${escapeHtml(DEMO_DATA.senderName)}</span>
+          </div>
+        </section>
+      `;
+    }
+
+    renderDemo();
+    setInterval(updateDemoCounter, 1000);
+  </script>
+
+
+</body></html>
