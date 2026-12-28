@@ -799,6 +799,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const isMemories = tpl === 'memories';
       const isMinimal = tpl === 'minimal';
 
+      // Match the page gutters to the active gift template so the preview fills the screen visually.
+      const pageBackgrounds = {
+        royal: '#3D0817',
+        dream: '#FDF9F6',
+        memories: '#F4ECD8',
+        minimal: '#FAF6EE'
+      };
+      document.body.style.backgroundColor = pageBackgrounds[tpl] || '#3D0817';
+
       const frame = document.getElementById('gift-frame');
       if (isRoyal) frame.className = 'theme-royal rounded-lg border border-royal-gold/60 bg-royal-wine text-light-on-primary overflow-hidden shadow-2xl relative';
       else if (isDream) frame.className = 'theme-dream dream-stars rounded-3xl border border-light-outline-variant bg-gradient-to-b from-dream-pink via-dream-ivory to-dream-lavender text-light-on-surface overflow-hidden shadow-xl relative';
