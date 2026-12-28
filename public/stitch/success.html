@@ -274,15 +274,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     (function init() {
-      const sName = giftState.senderName || 'كريم';
-      const rName = giftState.recipientName || 'مريم';
-      const pwd = giftState.password || '1402';
-      document.getElementById('ss-subtitle').textContent = `أصبحت معاينة هدية ${sName} إلى ${rName} جاهزة. دي نسخة تجريبية محفوظة على جهازك.`;
-      document.getElementById('ss-pass-note').textContent = `كلمة مرور الهدية: ${pwd} — شاركها مع من تحب ليتمكن من فتح الهدية`;
-      const slug = encodeURIComponent((giftState.templateId || 'royal') + '-' + pwd).toLowerCase();
-      document.getElementById('ss-link').textContent = `https://lovelink.app/g/${slug}`;
-    })();
-  </script>
+      const sName = giftState.senderName || '—';
+      const rName = giftState.recipientName || '—';
+      document.getElementById('ss-subtitle').textContent =
+        `أصبحت معاينة هدية ${sName} إلى ${rName} جاهزة. دي نسخة تجريبية محفوظة على جهازك.`;
+    })();  </script>
 
 
 </body></html>
