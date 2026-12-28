@@ -19,6 +19,9 @@ export default function App() {
       if (event.data?.type === "LOVELINK_OPEN_FINAL_PREVIEW") {
         setPage("finalPreview");
         window.scrollTo(0, 0);
+      } else if (event.data?.type === "LOVELINK_OPEN_CUSTOMIZATION") {
+        setPage("customization");
+        window.scrollTo(0, 0);
       }
     };
     window.addEventListener("message", handlePreviewRequest);
