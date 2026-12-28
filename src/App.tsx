@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpLeft, Eye, Heart, Sparkles } from "lucide-react";
 
 type Template = { id: string; name: string; en: string; desc: string; className: string; mood: string };
@@ -13,6 +13,17 @@ export default function App() {
   const [page,setPage] = useState<"home"|"templates"|"preview"|"customization"|"finalPreview">("home");
   const [selected,setSelected] = useState<string|null>(null);
   const [preview,setPreview] = useState<string>("royal");
+  useEffect(() => {
+    const handlePreviewRequest = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type === "LOVELINK_OPEN_FINAL_PREVIEW") {
+        setPage("finalPreview");
+        window.scrollTo(0, 0);
+      }
+    };
+    window.addEventListener("message", handlePreviewRequest);
+    return () => window.removeEventListener("message", handlePreviewRequest);
+  }, []);
   const goTemplates = () => { setPage("templates"); window.scrollTo(0,0); };
   const choose = (id:string) => {
     setSelected(id);
