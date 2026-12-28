@@ -805,6 +805,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     let giftState = loadGift();
     let audioPlaying = false;
+    let customMusicAudio = null;
+    let customMusicObjectUrl = null;
     let dragJourneyIdx = null;
     let mediaRecorder = null;
     let recordedChunks = [];
@@ -842,24 +844,101 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       syncUI();
     }
 
-    function handleMusicUpload(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      giftState.musicOption = 'custom';
-      giftState.customMusicName = file.name;
-      saveGift(giftState);
-      syncUI();
-      showToast('تم اختيار الملف الصوتي: ' + file.name);
+
+    const MUSIC_DB_NAME = 'lovelink-media';
+    function openMusicDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(MUSIC_DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains('media')) request.result.createObjectStore('media');
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+    async function storeCustomMusic(file) {
+      const db = await openMusicDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').put(file, 'custom-music');
+        tx.oncomplete = () => { db.close(); resolve(true); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+    async function readCustomMusic() {
+      const db = await openMusicDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('media', 'readonly');
+        const request = tx.objectStore('media').get('custom-music');
+        request.onsuccess = () => { const value = request.result || null; db.close(); resolve(value); };
+        request.onerror = () => { db.close(); reject(request.error); };
+      });
+    }
+    async function deleteCustomMusic() {
+      const db = await openMusicDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('media', 'readwrite');
+        tx.objectStore('media').delete('custom-music');
+        tx.oncomplete = () => { db.close(); resolve(true); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
     }
 
-    function toggleAudioPreview() {
+    async function handleMusicUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('audio/')) {
+        showToast('اختار ملف صوتي صالح.');
+        input.value = '';
+        return;
+      }
+      try {
+        await storeCustomMusic(file);
+        if (customMusicAudio) { customMusicAudio.pause(); customMusicAudio = null; }
+        giftState.musicOption = 'custom';
+        giftState.customMusicName = file.name;
+        giftState.customMusicStored = true;
+        saveGift(giftState);
+        syncUI();
+        showToast('تم حفظ الأغنية. اضغط تشغيل اللحن لسماعها.');
+      } catch (error) {
+        showToast('تعذر حفظ الملف الصوتي على هذا الجهاز.');
+      }
+    }
+
+    async function toggleAudioPreview() {
       if (giftState.musicOption === 'none') {
-        showToast('اخترت بدون موسيقى حاليًا.');
+        showToast('اختر موسيقى أولًا.');
+        return;
+      }
+      const icon = document.getElementById('audio-preview-icon');
+      const lbl = document.getElementById('audio-preview-lbl');
+      if (giftState.musicOption === 'custom') {
+        try {
+          if (!customMusicAudio) {
+            const blob = await readCustomMusic();
+            if (!blob) { showToast('ارفع الأغنية من جديد لتشغيلها.'); return; }
+            customMusicObjectUrl = URL.createObjectURL(blob);
+            customMusicAudio = new Audio(customMusicObjectUrl);
+            customMusicAudio.addEventListener('ended', () => {
+              audioPlaying = false;
+              if (icon) icon.textContent = 'play_arrow';
+              if (lbl) lbl.textContent = 'تشغيل اللحن';
+            });
+          }
+          if (customMusicAudio.paused) {
+            await customMusicAudio.play();
+            audioPlaying = true;
+          } else {
+            customMusicAudio.pause();
+            audioPlaying = false;
+          }
+          if (icon) icon.textContent = audioPlaying ? 'pause' : 'play_arrow';
+          if (lbl) lbl.textContent = audioPlaying ? 'إيقاف المعاينة' : 'تشغيل اللحن';
+        } catch (error) { showToast('تعذر تشغيل الملف الصوتي.'); }
         return;
       }
       audioPlaying = !audioPlaying;
-      const icon = document.getElementById('audio-preview-icon');
-      const lbl = document.getElementById('audio-preview-lbl');
       if (icon) icon.textContent = audioPlaying ? 'pause' : 'play_arrow';
       if (lbl) lbl.textContent = audioPlaying ? 'إيقاف المعاينة' : 'تشغيل اللحن';
       if (audioPlaying) {
