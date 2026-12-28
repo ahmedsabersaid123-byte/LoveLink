@@ -54,15 +54,15 @@ Deno.serve(async (req) => {
       return reply({ success: true, gift: data }, 201);
     }
 
+    const body = req.method === "PATCH" ? await req.json() : null;
     const slug = req.method === "GET"
       ? new URL(req.url).searchParams.get("slug")
-      : (await req.json()).slug;
+      : body?.slug;
 
     if (!validSlug(slug)) return reply({ error: "Invalid gift slug" }, 400);
 
     if (req.method === "PATCH") {
-      const body = await req.clone().json().catch(() => ({}));
-      if (!body.content || typeof body.content !== "object" || Array.isArray(body.content)) {
+      if (!body?.content || typeof body.content !== "object" || Array.isArray(body.content)) {
         return reply({ error: "Gift content must be an object" }, 400);
       }
       const { data, error } = await supabase
