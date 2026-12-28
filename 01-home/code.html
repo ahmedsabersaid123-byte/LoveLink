@@ -1,0 +1,553 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="scroll-smooth overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoveLink — كل ذكرى تستحق مكانًا جميلًا</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B8862D',
+        'royal-burgundy': '#580F24',
+        'royal-wine': '#3D0817',
+        'royal-gold': '#D4AF37',
+        'dream-pink': '#FCE7F3',
+        'dream-lavender': '#EDE9FE',
+        'dream-ivory': '#FDF9F6',
+        'vintage-paper': '#F4ECD8',
+        'memories-ink': '#3B2B23',
+        'minimal-cream': '#FAF6EE',
+        'minimal-stone': '#E5DFD5',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#6B142C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8C1D3B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8A5A19',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F9EFE0',
+        'light-on-secondary-container': '#4A2E07',
+        'light-tertiary': '#7A3E52',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8F4',
+        'light-on-background': '#23191C',
+        'light-surface': '#FBF8F4',
+        'light-surface-dim': '#E8E0D8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F1EB',
+        'light-surface-container': '#EFE8DF',
+        'light-surface-container-high': '#E8DFD4',
+        'light-surface-container-highest': '#E0D5C8',
+        'light-on-surface': '#23191C',
+        'light-surface-variant': '#F3E6EA',
+        'light-on-surface-variant': '#5C474E',
+        'light-outline': '#8B747B',
+        'light-outline-variant': '#DECED3',
+        'light-inverse-surface': '#2E1F24',
+        'light-inverse-on-surface': '#FBF8F4',
+        'dark-primary': '#F2B8C6',
+        'dark-on-primary': '#4A091B',
+        'dark-primary-container': '#8C1D3B',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#E6C17A',
+        'dark-on-secondary': '#3B2404',
+        'dark-secondary-container': '#5C3D12',
+        'dark-on-secondary-container': '#F9EFE0',
+        'dark-tertiary': '#E5B4C3',
+        'dark-on-tertiary': '#421B28',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#181013',
+        'dark-on-background': '#F5ECEF',
+        'dark-surface': '#181013',
+        'dark-surface-dim': '#120B0E',
+        'dark-surface-bright': '#332429',
+        'dark-surface-container-lowest': '#120B0E',
+        'dark-surface-container-low': '#21161A',
+        'dark-surface-container': '#291C21',
+        'dark-surface-container-high': '#332429',
+        'dark-surface-container-highest': '#3E2D33',
+        'dark-on-surface': '#F5ECEF',
+        'dark-surface-variant': '#4F3A41',
+        'dark-on-surface-variant': '#D7C2C8',
+        'dark-outline': '#A18A91',
+        'dark-outline-variant': '#4F3A41',
+        'dark-inverse-surface': '#F5ECEF',
+        'dark-inverse-on-surface': '#23191C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alexandria"', 'sans-serif'],
+        'headline': ['"Alexandria"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Sans Arabic"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '64px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.03); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+    .animate-fade-up { animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .animate-fade-up-delay { animation: fadeUp 0.7s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- الهيدر المشترك -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="Homepage.html" class="inline-flex items-center gap-gutter-sm text-light-primary font-headline text-headline-sm">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          <span>LoveLink</span>
+        </a>
+
+        <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="Homepage.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">الرئيسية</a>
+          <a href="../template-selection/TemplateSelection.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">القوالب</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">كيف تعمل</a>
+          <a href="#faq" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">الأسئلة الشائعة</a>
+        </nav>
+
+        <a href="../template-selection/TemplateSelection.html" onclick="saveGift(loadGift())" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-md">اصنع هديتك</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- ١. القسم الرئيسي السينمائي -->
+      <section class="relative bg-royal-wine text-light-on-primary overflow-hidden">
+        <img src="images/image_1.png" alt="لحظة رومانسية دافئة وقت الغروب" class="absolute inset-0 w-full h-full object-cover opacity-55">
+        <div class="absolute inset-0 bg-gradient-to-l from-royal-wine via-royal-wine/85 to-royal-wine/40"></div>
+        <div class="hidden md:block absolute -top-24 left-16 w-80 h-80 rounded-full bg-royal-gold/15 blur-3xl animate-float-slow pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-page-margin py-section lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg animate-fade-up">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full border border-royal-gold/40 bg-royal-burgundy/80 text-royal-gold">
+              <span class="w-1.5 h-1.5 rounded-full bg-royal-gold"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">LoveLink • كل ذكرى تستحق مكانًا جميلًا</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+              بعض اللحظات تستحق أن تبقى للأبد
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-primary/90 max-w-xl text-pretty" data-design-text-token="body-lg">
+              اجمع أجمل ذكرياتكم في هدية واحدة، واحكِ حكايتكم بطريقة لا تُنسى.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="../template-selection/TemplateSelection.html" onclick="saveGift(loadGift())" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-royal-gold text-light-on-background font-label text-label-lg hover:opacity-95 transition-all duration-state-change cursor-pointer shadow-lg">
+                <span data-design-text-token="label-lg">اصنع هديتك</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </a>
+              <a href="../template-selection/TemplateSelection.html" onclick="saveGift(loadGift())" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md rounded border border-light-on-primary/40 bg-royal-burgundy/60 text-light-on-primary font-label text-label-lg hover:bg-royal-burgundy transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg">استكشف القوالب</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- معاينة فنية للهدية -->
+          <div class="lg:col-span-5 animate-fade-up-delay">
+            <div class="relative rounded-lg border border-royal-gold/40 bg-royal-burgundy/90 backdrop-blur p-gutter-lg shadow-2xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between border-b border-royal-gold/25 pb-gutter-sm">
+                <span class="font-label text-label-sm text-royal-gold" data-design-text-token="label-sm">مثال حي لهدية رقمية</span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-primary/80" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-title-md text-royal-gold" aria-hidden="true">lock</span>
+                  <span>رابط خاص</span>
+                </span>
+              </div>
+
+              <div class="relative h-48 rounded overflow-hidden border border-royal-gold/30">
+                <img src="images/image_2.png" alt="نموذج هدية الحب الملكي" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-royal-wine/90 via-royal-wine/30 to-transparent flex flex-col justify-end p-gutter-md">
+                  <span class="font-label text-label-sm text-royal-gold" data-design-text-token="label-sm">اتعرفنا يوم ١٤ فبراير ٢٠٢٢</span>
+                  <p class="font-headline text-headline-sm text-light-on-primary" data-design-text-token="headline-sm">من كريم إلى مريم</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="p-gutter-md rounded bg-royal-wine/80 border border-royal-gold/25 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-royal-gold" data-design-text-token="label-sm">رسالة مخفية</span>
+                  <span class="font-body text-body-md text-light-on-primary/90" data-design-text-token="body-md">افتحي لما تشتاقيلي</span>
+                </div>
+                <div class="p-gutter-md rounded bg-royal-wine/80 border border-royal-gold/25 flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-royal-gold" data-design-text-token="label-sm">الموسيقى</span>
+                  <span class="font-body text-body-md text-light-on-primary/90" data-design-text-token="body-md">لحن البيانو الهادئ</span>
+                </div>
+              </div>
+
+              <button type="button" onclick="navigateTo(&#39;../template-preview/TemplatePreview.html?demo=royal&#39;)" class="w-full py-gutter-sm rounded border border-royal-gold/50 text-royal-gold font-label text-label-md hover:bg-royal-gold hover:text-light-on-background transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-md">جرّب معاينة القالب الملكي</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٢. استعراض القوالب الأربعة -->
+      <section id="templates-showcase" class="bg-light-surface-container-low border-b border-light-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-xl">
+              <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">أربعة عوالم بصرية</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">اختر الطابع الذي يشبه حكايتكم</h2>
+            </div>
+            <button type="button" onclick="navigateTo(&#39;../template-selection/TemplateSelection.html&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline cursor-pointer">
+              <span data-design-text-token="label-lg">استكشف القوالب</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </button>
+          </div>
+
+          <!-- القالب 1: الحب الملكي -->
+          <article class="bg-royal-wine text-light-on-primary rounded-lg border border-royal-gold/50 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-lg">
+            <div class="lg:col-span-6 h-64 lg:h-auto min-h-[260px]">
+              <img src="images/image_2.png" alt="قالب الحب الملكي" class="w-full h-full object-cover">
+            </div>
+            <div class="lg:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="self-start px-gutter-md py-gutter-xs rounded-full border border-royal-gold/50 text-royal-gold font-label text-label-sm">خمري عميق وذهبي فاخر</span>
+                <h3 class="font-headline text-headline-lg text-royal-gold">الحب الملكي</h3>
+                <p class="font-body text-body-lg text-light-on-primary/90 text-pretty">
+                  إضاءة درامية، زهور فاخرة، ولمسات ذهبية أنيقة تمنح هديتك حضورًا سينمائيًا دافئًا.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" onclick="navigateTo(&#39;../template-preview/TemplatePreview.html?demo=royal&#39;)" class="px-gutter-lg py-gutter-sm rounded border border-light-on-primary/40 text-light-on-primary font-label text-label-md hover:bg-royal-burgundy cursor-pointer">معاينة</button>
+                <button type="button" onclick="selectAndCreate(&#39;royal&#39;)" class="px-gutter-xl py-gutter-sm rounded bg-royal-gold text-light-on-background font-label text-label-md hover:opacity-95 cursor-pointer">اختيار القالب</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- القوالب الثلاثة الأخرى -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-gradient-to-b from-dream-pink via-dream-ivory to-dream-lavender text-light-on-surface rounded-xl border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="h-48 rounded-xl overflow-hidden border border-light-outline-variant">
+                  <img src="images/image_3.png" alt="قالب الحلم" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">الحلم</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm">وردي ولافندر</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">أجواء شاعرية بالوردي الناعم واللافندر والأبيض الدافئ.</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <button type="button" onclick="navigateTo(&#39;../template-preview/TemplatePreview.html?demo=dream&#39;)" class="flex-1 py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md border border-light-outline-variant cursor-pointer">معاينة</button>
+                <button type="button" onclick="selectAndCreate(&#39;dream&#39;)" class="flex-1 py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">اختيار القالب</button>
+              </div>
+            </article>
+
+            <article class="bg-vintage-paper text-memories-ink rounded-sm border border-light-outline p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="bg-light-surface-container-lowest p-gutter-sm pb-gutter-lg rounded-sm border border-light-outline-variant shadow-sm -rotate-1">
+                  <img src="images/image_4.png" alt="قالب ذكرياتنا" class="w-full h-40 object-cover">
+                </div>
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-headline-sm text-memories-ink">ذكرياتنا</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">دفتر ذكريات</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">ورق عتيق وصور بولارويد ورسائل مكتوبة باليد.</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline">
+                <button type="button" onclick="navigateTo(&#39;../template-preview/TemplatePreview.html?demo=memories&#39;)" class="flex-1 py-gutter-sm rounded-sm bg-light-surface-container-lowest text-memories-ink font-label text-label-md border border-light-outline cursor-pointer">معاينة</button>
+                <button type="button" onclick="selectAndCreate(&#39;memories&#39;)" class="flex-1 py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">اختيار القالب</button>
+              </div>
+            </article>
+
+            <article class="bg-minimal-cream text-light-on-surface rounded border border-minimal-stone p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="h-48 overflow-hidden border border-minimal-stone">
+                  <img src="images/image_5.png" alt="قالب البساطة" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">البساطة</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded border border-minimal-stone bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">كريمي هادئ</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">عاجي دافئ وخطوط عربية صافية تبرز الكلمات والصور.</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-minimal-stone">
+                <button type="button" onclick="navigateTo(&#39;../template-preview/TemplatePreview.html?demo=minimal&#39;)" class="flex-1 py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md border border-minimal-stone cursor-pointer">معاينة</button>
+                <button type="button" onclick="selectAndCreate(&#39;minimal&#39;)" class="flex-1 py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">اختيار القالب</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٣. كيف تعمل المنصة -->
+      <section id="how-it-works" class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant shadow-md">
+              <img src="images/image_6.png" alt="رسالة مكتوبة وختم شمعي وإضاءة دافئة" class="w-full h-80 object-cover">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-primary">كيف تصنع هديتك؟</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface">ثلاث خطوات واضحة من الفكرة حتى الرابط</h2>
+            </div>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant">
+              <div class="py-gutter-md flex items-start gap-gutter-md">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums">٠١</span>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface">عاين القوالب واختر الأنسب</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">تصفح القوالب الأربعة وجرب معاينة كاملة قبل أن تبدأ التخصيص.</p>
+                </div>
+              </div>
+              <div class="py-gutter-md flex items-start gap-gutter-md">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums">٠٢</span>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface">خصّص كل التفاصيل في صفحة واحدة</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">أضف الموسيقى، كلمة المرور، عداد العلاقة، الصور، الفقرات، والأزرار التفاعلية.</p>
+                </div>
+              </div>
+              <div class="py-gutter-md flex items-start gap-gutter-md">
+                <span class="font-headline text-headline-md text-light-primary tabular-nums">٠٣</span>
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface">عاين التجربة وأنشئ الرابط الخاص</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">شاهد الهدية تمامًا كما سيراها من تحب، ثم انسخ الرابط وشاركه معه.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٤. المميزات -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-xl flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary">مميزات صُممت للحظات الصادقة</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">كل ما تحتاجه لتروي حكايتكم بخصوصية</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">schedule</span>
+              <h3 class="font-title text-title-md text-light-on-surface">عداد مباشر يتحدث بالثانية</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">يحسب الشهور والأيام والساعات والدقائق والثواني منذ تاريخ أول لقاء بينكما.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">touch_app</span>
+              <h3 class="font-title text-title-md text-light-on-surface">أزرار برسائل سرية</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">أنشئ أزرارًا مخصصة مثل «افتحي لما تشتاقيلي» تكشف رسالة دافئة عند الضغط عليها.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">photo_library</span>
+              <h3 class="font-title text-title-md text-light-on-surface">ألبوم صور بطريقتين</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">اعرض الصور مباشرة داخل الهدية أو عبر زر أنيق يفتح معرض ذكرياتكم التفاعلي.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٥. الأسئلة الشائعة -->
+      <section id="faq" class="max-w-4xl mx-auto px-page-margin py-section flex flex-col gap-gutter-lg">
+        <div class="text-center flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-primary">الأسئلة الشائعة</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">إجابات سريعة قبل أن تبدأ</h2>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant">
+          <details class="py-gutter-md group" open>
+            <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-light-on-surface list-none">
+              <span>هل أستطيع معاينة القالب قبل اختياره؟</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">نعم، كل قالب يضم زر «معاينة» مستقل يفتح هدية تجريبية كاملة دون أن يغيّر اختيارك أو بياناتك.</p>
+          </details>
+          <details class="py-gutter-md group">
+            <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-light-on-surface list-none">
+              <span>هل الهدية محمية بكلمة مرور؟</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">بالتأكيد، تحدد كلمة مرور خاصة ورسالة ترحيب تظهر قبل فتح الهدية.</p>
+          </details>
+          <details class="py-gutter-md group">
+            <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-light-on-surface list-none">
+              <span>هل يمكنني إضافة فقرات وأزرار مخصصة غير البطاقات؟</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">expand_more</span>
+            </summary>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm">نعم، يمكنك إضافة أي عدد من الفقرات النصية المخصصة والأزرار التفاعلية وترتيبها بسهولة في صفحة الإنشاء.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">LoveLink — كل ذكرى تستحق مكانًا جميلًا.</p>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../template-selection/TemplateSelection.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">القوالب</a>
+          <a href="../creation-steps/CreationSteps.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">اصنع هديتك</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="proto-toast" hidden class="fixed bottom-6 left-6 z-50 max-w-sm bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-md shadow-lg flex items-center gap-gutter-md">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+    <span id="proto-toast-text" class="font-body text-body-md" data-design-text-token="body-md">تم حفظ اختيارك.</span>
+  </div>
+
+  <script data-stitch-original-script="f4f2244faf702368===../../images/love_royal.jpg|||5002ced6fa01fee0===../../images/love_memories.jpg|||0457ca2b9da7005b===../../images/love_dream.jpg">
+    const DEFAULT_GIFT = {
+      templateId: 'royal',
+      musicOption: 'piano',
+      customMusicName: '',
+      password: '1402',
+      recipientName: 'مريم',
+      senderName: 'كريم',
+      welcomeMessage: 'إلى أجمل صدفة في حياتي، جمعت لك هنا تفاصيلنا الصغيرة التي لا تُنسى.',
+      firstMetDate: '2022-02-14',
+      cards: [
+        { title: 'أول قهوة معًا', message: 'وقتها لم أكن أعرف أن هذا الحديث القصير سيصبح بداية كل شيء جميل.' },
+        { title: 'أكثر ما أحبه فيكِ', message: 'ضحكتكِ التي تغير مزاج يومي كله في ثانية واحدة.' },
+        { title: 'وعد صغير', message: 'أن نحتفل بكل سنة قادمة بنفس الشغف وبذكريات أكثر.' }
+      ],
+      albumDisplayMode: 'direct',
+      albumButtonTitle: 'خشي شوفي ألبوم صورنا',
+      photos: [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCMaq5w398N286qzRE8u7GOTfYabLc24IDmafuJT9TOvud2rCo60weQfgGBm94tpV2C-sw_CJPT-DE8LgKoYFYmexIymhdGPivqgu5Iysox8FYFib3iiwkkpFTYq7nW5fA1KJNTx6KLcudgYqhVSLRttopWj93No36Dwz2CfvbYpfVE8ZCuXJyz394uVSMqYNvRuGDgCItDsUU3zIZi5Xvq-gfCnv1aTrmCRmjTdklk5cryehk', caption: 'أول عشاء احتفالًا بعيدنا الأول', date: '١٤ فبراير ٢٠٢٣' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrC8OCPi7dTXV-dcFSgme4ex7upvQA1VBepQca4h3iPfmuf_BSR2U6pSiWE1eJSi2PQdrY4_JApRB9QC7NjcRrhVQItdjUzG4X2AP8nci5pWcdgQKopRZty90b-74DqFmfOte_WfUzw1mkK8wTBv5y9xKLM6hwWMkHfKAlnYvT967kPPJcmjhSSfKRBNwwIyAHQ2zBQTsqTEv6zrE8muwesWridMFjUEhMbNu5Vd6s5fEjZXDfq4BqXY', caption: 'رسائلنا وذكرياتنا المكتوبة', date: '١٠ أغسطس ٢٠٢٣' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCtvIo7xZbOA6CxR_xG2DJK5d5UX46mI9L2dDccqwj9_hDvmc0_XGk1XhwZY9iyRbGraukHeq87AXt_60QMwFX7vw_uGtL6HbHDIRVsr-rmkkqKGAzz8RHtREHomcLDKI7RLOPxmNCqgf8OGE0oGLE98DhaXSOnQCeFZQ2N4ffGIsnFB3wkIMR29Bji0ML4x6hfZkF__Kx4sQCQN3TxmybeqRK6Y2CzgX6UZNz91aBPaxfGan0', caption: 'سهرة تحت النجوم على النيل', date: '٢٢ نوفمبر ٢٠٢٤' }
+      ],
+      textSections: [
+        { title: 'حكاية بدأت بالصدفة', content: 'مكنتش أعرف إن اليوم ده هيكون بداية أجمل حكاية في حياتي.' }
+      ],
+      customButtons: [
+        { title: 'رسالة خاصة ليكي ❤️', message: 'عايزك تعرفي إن وجودك في حياتي من أجمل الحاجات اللي حصلتلي.' },
+        { title: 'افتحي لما تشتاقيلي', message: 'افتكري إن كل ذكرى حلوة بينا لسه عايشة في قلبي.' }
+      ],
+      finalMessage: 'شكرًا لأنكِ تجعلين كل يوم عادي يبدو كأنه عيد. كل سنة وأنتِ أجمل حكاياتي.',
+      finalButtonTitle: 'افتحي الرسالة الأخيرة'
+    };
+
+    function loadGift() {
+      let parsed = null;
+      try {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#state=')) parsed = JSON.parse(decodeURIComponent(hash.slice(7)));
+      } catch (e) {}
+      if (!parsed) {
+        try {
+          const raw = localStorage.getItem('lovelink_gift_state');
+          if (raw) parsed = JSON.parse(raw);
+        } catch (e) {}
+      }
+      return Object.assign({}, DEFAULT_GIFT, parsed || {});
+    }
+
+    function saveGift(state) {
+      try { localStorage.setItem('lovelink_gift_state', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('proto-toast');
+      const text = document.getElementById('proto-toast-text');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 2600);
+    }
+
+    function navigateTo(path, stateOverride) {
+      const current = Object.assign(loadGift(), stateOverride || {});
+      saveGift(current);
+      const encoded = '#state=' + encodeURIComponent(JSON.stringify(current));
+      if (window.location.protocol === 'about:') {
+        showToast('تم حفظ اختيارك. افتح الشاشة التالية من اللوحة.');
+        return;
+      }
+      window.location.href = path + encoded;
+    }
+
+    function selectAndCreate(templateId) {
+      navigateTo('../creation-steps/CreationSteps.html', { templateId: templateId });
+    }
+  </script>
+
+
+</body></html>
