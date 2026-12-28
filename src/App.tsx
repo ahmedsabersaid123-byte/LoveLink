@@ -30,7 +30,7 @@ export default function App() {
     localStorage.setItem("lovelink_gift_state", JSON.stringify({templateId:id}));
   };
   if(page==="customization") return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="تخصيص هدية LoveLink" src="/stitch/customization.html" allow="microphone; autoplay" /></main>;
-  if(page==="finalPreview") return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="المعاينة النهائية لهدية LoveLink" src="/stitch/final-preview.html" allow="autoplay" /></main>;
+  if(page==="finalPreview") { const cloud = new URLSearchParams({ api: `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/dynamic-api`, key: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "" }); return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="المعاينة النهائية لهدية LoveLink" src={`/stitch/final-preview.html?${cloud.toString()}`} allow="autoplay" /></main>; }
   if(page==="preview") return <main className="stitch-preview-shell">
     <div className="stitch-preview-topbar">
       <button onClick={()=>{setPage("templates");window.scrollTo(0,0)}}><ArrowLeft size={17}/> رجوع للقوالب</button>
