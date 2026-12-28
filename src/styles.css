@@ -38,3 +38,7 @@
 .stitch-preview-topbar .preview-pick{background:#d9b77f;color:#241a16;padding:8px 12px;border-radius:5px;font-weight:700}
 .stitch-preview-frame{display:block;width:100%;height:calc(100dvh - 52px);border:0;background:#fbf8f4;flex:1;min-height:0}
 @media(max-width:480px){.stitch-preview-topbar{height:48px;min-height:48px;padding:0 8px}.stitch-preview-topbar span{font-size:10px}.stitch-preview-topbar button{font-size:11px}.stitch-preview-frame{height:calc(100dvh - 48px)}}
+
+
+.stitch-custom-shell{position:fixed;inset:0;z-index:1000;background:#fbf8f4;display:flex;flex-direction:column}
+.stitch-custom-frame{display:block;width:100%;height:100dvh;border:0;background:#fbf8f4;flex:1;min-height:0}
