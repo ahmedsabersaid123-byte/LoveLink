@@ -260,18 +260,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.location.href = url + encoded;
     }
 
-    function copyDemoLink() {
-      const linkText = document.getElementById('ss-link').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(linkText).catch(() => {});
-      }
-      const lbl = document.getElementById('copy-btn-lbl');
-      if (lbl) {
-        lbl.textContent = 'تم النسخ';
-        setTimeout(() => { lbl.textContent = 'نسخ الرابط'; }, 2000);
-      }
-      showToast('تم نسخ الرابط الخاص بنجاح!');
-    }
 
     (function init() {
       const sName = giftState.senderName || '—';
