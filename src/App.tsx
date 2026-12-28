@@ -10,7 +10,7 @@ const templates: Template[] = [
 ];
 
 export default function App() {
-  const [page,setPage] = useState<"home"|"templates"|"preview"|"customization">("home");
+  const [page,setPage] = useState<"home"|"templates"|"preview"|"customization"|"finalPreview">("home");
   const [selected,setSelected] = useState<string|null>(null);
   const [preview,setPreview] = useState<string>("royal");
   const goTemplates = () => { setPage("templates"); window.scrollTo(0,0); };
@@ -19,6 +19,7 @@ export default function App() {
     localStorage.setItem("lovelink_gift_state", JSON.stringify({templateId:id}));
   };
   if(page==="customization") return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="تخصيص هدية LoveLink" src="/stitch/customization.html" allow="microphone; autoplay" /></main>;
+  if(page==="finalPreview") return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="المعاينة النهائية لهدية LoveLink" src="/stitch/final-preview.html" allow="autoplay" /></main>;
   if(page==="preview") return <main className="stitch-preview-shell">
     <div className="stitch-preview-topbar">
       <button onClick={()=>{setPage("templates");window.scrollTo(0,0)}}><ArrowLeft size={17}/> رجوع للقوالب</button>
