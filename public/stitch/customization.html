@@ -1207,7 +1207,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         shareUrl.searchParams.set('key', cloudApiKey);
         shareUrl.searchParams.set('gift', slug);
         if (mode === 'preview') {
-          window.parent.postMessage({ type: 'LOVELINK_OPEN_FINAL_PREVIEW', gift: slug }, window.location.origin);
+          const message = { type: 'LOVELINK_OPEN_FINAL_PREVIEW', gift: slug };
+          window.parent.postMessage(message, window.location.origin);
+          // Fallback: if the parent app does not handle the message, open the saved gift URL directly.
+          window.setTimeout(() => {
+            try {
+              if (window.top && !window.top.closed) window.top.location.href = shareUrl.toString();
+            } catch (_) {
+              window.location.href = shareUrl.toString();
+            }
+          }, 900);
         } else {
           const modal = document.createElement('div');
           modal.id = 'share-result';
