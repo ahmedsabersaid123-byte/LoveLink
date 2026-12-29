@@ -575,10 +575,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (giftState.musicOption === 'custom') {
         try {
           if (!customMusicAudio) {
-            const blob = await readCustomMusic();
-            if (!blob) { showToast('ملف الأغنية غير موجود على هذا الجهاز.'); return; }
-            customMusicObjectUrl = URL.createObjectURL(blob);
-            customMusicAudio = new Audio(customMusicObjectUrl);
+            if (giftState.customMusicSrc && /^https?:\\/\\//i.test(giftState.customMusicSrc)) {
+              customMusicAudio = new Audio(giftState.customMusicSrc);
+            } else {
+              const blob = await readCustomMusic();
+              if (!blob) { showToast('ملف الأغنية غير موجود على السيرفر أو الجهاز.'); return; }
+              customMusicObjectUrl = URL.createObjectURL(blob);
+              customMusicAudio = new Audio(customMusicObjectUrl);
+            }
             customMusicAudio.addEventListener('ended', () => {
               musicPlaying = false;
               if (lbl) lbl.textContent = 'تشغيل اللحن';
