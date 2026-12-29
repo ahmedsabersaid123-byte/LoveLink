@@ -1177,14 +1177,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (buttons.some(button => button.disabled)) return;
       buttons.forEach(button => { button.disabled = true; button.dataset.oldText = button.innerHTML; button.innerHTML = '<span>جاري رفع الملفات وحفظ الهدية...</span>'; });
       try {
-        const response = await fetch(cloudApiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': cloudApiKey, 'Authorization': 'Bearer ' + cloudApiKey },
-          body: JSON.stringify({ template: giftState.templateId || 'royal', content: {} })
-        });
-        const created = await response.json().catch(() => ({}));
-        if (!response.ok || !created.success || !created.gift?.slug) throw new Error(created.error || 'تعذر إنشاء الهدية.');
-        const slug = created.gift.slug;
+        let slug = localStorage.getItem('lovelink_cloud_gift_slug') || '';
+        if (!slug) {
+          const response = await fetch(cloudApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': cloudApiKey, 'Authorization': 'Bearer ' + cloudApiKey },
+            body: JSON.stringify({ template: giftState.templateId || 'royal', content: {} })
+          });
+          const created = await response.json().catch(() => ({}));
+          if (!response.ok || !created.success || !created.gift?.slug) throw new Error(created.error || 'تعذر إنشاء الهدية.');
+          slug = created.gift.slug;
+          localStorage.setItem('lovelink_cloud_gift_slug', slug);
+        }
         const content = await uploadGiftMedia(giftState, slug);
         if (giftState.musicOption === 'custom' && giftState.customMusicStored) {
           const musicBlob = await readCustomMusic();
