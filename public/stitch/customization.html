@@ -1142,7 +1142,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const form = new FormData();
       form.append('slug', slug);
       form.append('file', blob, fileName || 'gift-media');
-      const response = await fetch(cloudApiUrl.replace('/dynamic-api', '/upload-gift-media'), {
+      const response = await fetch(cloudApiUrl.replace('/dynamic-api', '/rapid-action'), {
         method: 'POST',
         headers: { 'apikey': cloudApiKey, 'Authorization': 'Bearer ' + cloudApiKey },
         body: form
