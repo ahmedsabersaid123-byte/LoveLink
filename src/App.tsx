@@ -14,6 +14,27 @@ export default function App() {
   const [selected,setSelected] = useState<string|null>(null);
   const [preview,setPreview] = useState<string>("royal");
   useEffect(() => {
+    const syncPageFromHistory = () => {
+      const frame = document.querySelector<HTMLIFrameElement>(".stitch-custom-frame");
+      if (!frame) return;
+      try {
+        const path = new URL(frame.contentWindow?.location.href || "", window.location.href).pathname;
+        if (path.endsWith("/stitch/customization.html")) setPage("customization");
+        else if (path.endsWith("/stitch/final-preview.html")) setPage("finalPreview");
+      } catch {
+        // Ignore transient iframe navigation states.
+      }
+    };
+    window.addEventListener("pageshow", syncPageFromHistory);
+    window.addEventListener("popstate", syncPageFromHistory);
+    const timer = window.setInterval(syncPageFromHistory, 250);
+    return () => {
+      window.removeEventListener("pageshow", syncPageFromHistory);
+      window.removeEventListener("popstate", syncPageFromHistory);
+      window.clearInterval(timer);
+    };
+  }, []);
+  useEffect(() => {
     const handlePreviewRequest = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       if (event.data?.type === "LOVELINK_OPEN_FINAL_PREVIEW") {
