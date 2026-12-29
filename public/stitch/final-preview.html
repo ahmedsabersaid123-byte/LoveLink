@@ -575,7 +575,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (giftState.musicOption === 'custom') {
         try {
           if (!customMusicAudio) {
-            if (giftState.customMusicSrc && /^https?:\\/\\//i.test(giftState.customMusicSrc)) {
+            if (giftState.customMusicSrc && (giftState.customMusicSrc.startsWith('https://') || giftState.customMusicSrc.startsWith('http://'))) {
               customMusicAudio = new Audio(giftState.customMusicSrc);
             } else {
               const blob = await readCustomMusic();
