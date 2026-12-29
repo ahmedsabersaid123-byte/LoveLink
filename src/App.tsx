@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowUpLeft, Eye, Heart, Sparkles } from "lucide-react";
 
 type Template = { id: string; name: string; en: string; desc: string; className: string; mood: string };
@@ -14,14 +14,19 @@ export default function App() {
   const [selected,setSelected] = useState<string|null>(null);
   const [preview,setPreview] = useState<string>("royal");
   const [giftSlug,setGiftSlug] = useState<string>("");
+  const previewNavigationPending = useRef(false);
   useEffect(() => {
     const syncPageFromHistory = () => {
       const frame = document.querySelector<HTMLIFrameElement>(".stitch-custom-frame");
       if (!frame) return;
       try {
         const path = new URL(frame.contentWindow?.location.href || "", window.location.href).pathname;
+        if (previewNavigationPending.current && path.endsWith("/stitch/customization.html")) return;
         if (path.endsWith("/stitch/customization.html")) setPage("customization");
-        else if (path.endsWith("/stitch/final-preview.html")) setPage("finalPreview");
+        else if (path.endsWith("/stitch/final-preview.html")) {
+          previewNavigationPending.current = false;
+          setPage("finalPreview");
+        }
       } catch {
         // Ignore transient iframe navigation states.
       }
@@ -39,6 +44,7 @@ export default function App() {
     const handlePreviewRequest = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       if (event.data?.type === "LOVELINK_OPEN_FINAL_PREVIEW") {
+        previewNavigationPending.current = true;
         if (typeof event.data?.gift === "string") setGiftSlug(event.data.gift);
         setPage("finalPreview");
         window.scrollTo(0, 0);
