@@ -53,6 +53,7 @@ export default function App() {
   const goTemplates = () => { setPage("templates"); window.scrollTo(0,0); };
   const choose = (id:string) => {
     setSelected(id);
+    localStorage.removeItem("lovelink_cloud_gift_slug");
     localStorage.setItem("lovelink_gift_state", JSON.stringify({templateId:id}));
   };
   if(page==="customization") { const cloud = new URLSearchParams({ api: `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/dynamic-api`, key: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "" }); return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="تخصيص هدية LoveLink" src={`/stitch/customization.html?${cloud.toString()}`} allow="microphone; autoplay" /></main>; }
