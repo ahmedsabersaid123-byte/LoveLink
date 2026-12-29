@@ -17,6 +17,9 @@ const allowedTypes: Record<string, string> = {
   "audio/ogg": "ogg",
   "audio/wav": "wav",
   "audio/x-wav": "wav",
+  "audio/aac": "aac",
+  "audio/x-m4a": "m4a",
+  "image/avif": "avif",
 };
 
 const reply = (data: unknown, status = 200) =>
