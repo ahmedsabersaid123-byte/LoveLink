@@ -1207,8 +1207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         shareUrl.searchParams.set('key', cloudApiKey);
         shareUrl.searchParams.set('gift', slug);
         if (mode === 'preview') {
-          window.parent.postMessage({ type: 'LOVELINK_OPEN_FINAL_PREVIEW', gift: slug }, window.location.origin);
-          window.location.href = shareUrl.toString();
+          window.top.location.href = shareUrl.toString();
         } else {
           const modal = document.createElement('div');
           modal.id = 'share-result';
