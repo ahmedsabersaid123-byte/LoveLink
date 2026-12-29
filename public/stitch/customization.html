@@ -1208,7 +1208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         shareUrl.searchParams.set('gift', slug);
         if (mode === 'preview') {
           const message = { type: 'LOVELINK_OPEN_FINAL_PREVIEW', gift: slug };
-          window.parent.postMessage(message, window.location.origin);
+          window.parent.postMessage(message, '*');
           // Fallback: if the parent app does not handle the message, open the saved gift URL directly.
           window.setTimeout(() => {
             try {
