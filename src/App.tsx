@@ -42,8 +42,6 @@ export default function App() {
   }, []);
   useEffect(() => {
     const handlePreviewRequest = (event: MessageEvent) => {
-      const frame = document.querySelector<HTMLIFrameElement>(".stitch-custom-frame");
-      if (!frame || event.source !== frame.contentWindow) return;
       if (event.data?.type === "LOVELINK_OPEN_FINAL_PREVIEW") {
         previewNavigationPending.current = true;
         if (typeof event.data?.gift === "string") setGiftSlug(event.data.gift);
