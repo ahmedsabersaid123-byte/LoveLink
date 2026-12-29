@@ -77,7 +77,48 @@ Deno.serve(async (req) => {
         return reply({ error: "Could not update gift" }, 500);
       }
       if (!data) return reply({ error: "Gift not found" }, 404);
-      return reply({ success: true, gift: data });
+      // Resolve private media paths into short-lived signed URLs for the viewer.
+    const storagePaths = new Set<string>();
+    const collectPaths = (value: unknown) => {
+      if (typeof value === "string" && value.startsWith("storage://")) {
+        storagePaths.add(value.slice("storage://".length));
+      } else if (Array.isArray(value)) {
+        value.forEach(collectPaths);
+      } else if (value && typeof value === "object") {
+        Object.values(value as Record<string, unknown>).forEach(collectPaths);
+      }
+    };
+    collectPaths(data.content);
+
+    const signedUrlByPath = new Map<string, string>();
+    if (storagePaths.size) {
+      const paths = [...storagePaths];
+      const { data: signed, error: signedError } = await supabase.storage
+        .from("gift-media")
+        .createSignedUrls(paths, 60 * 60);
+      if (signedError) {
+        console.error("GIFT_MEDIA_SIGN_FAILED", signedError.message);
+        return reply({ error: "Could not prepare gift media" }, 500);
+      }
+      signed?.forEach((item, index) => {
+        if (item.signedUrl) signedUrlByPath.set(paths[index], item.signedUrl);
+      });
+    }
+
+    const resolveMedia = (value: unknown): unknown => {
+      if (typeof value === "string" && value.startsWith("storage://")) {
+        return signedUrlByPath.get(value.slice("storage://".length)) || "";
+      }
+      if (Array.isArray(value)) return value.map(resolveMedia);
+      if (value && typeof value === "object") {
+        return Object.fromEntries(
+          Object.entries(value as Record<string, unknown>).map(([key, child]) => [key, resolveMedia(child)]),
+        );
+      }
+      return value;
+    };
+
+    return reply({ success: true, gift: { ...data, content: resolveMedia(data.content) } });
     }
 
     const { data, error } = await supabase
