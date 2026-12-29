@@ -13,6 +13,7 @@ export default function App() {
   const [page,setPage] = useState<"home"|"templates"|"preview"|"customization"|"finalPreview">("home");
   const [selected,setSelected] = useState<string|null>(null);
   const [preview,setPreview] = useState<string>("royal");
+  const [giftSlug,setGiftSlug] = useState<string>("");
   useEffect(() => {
     const syncPageFromHistory = () => {
       const frame = document.querySelector<HTMLIFrameElement>(".stitch-custom-frame");
@@ -38,6 +39,7 @@ export default function App() {
     const handlePreviewRequest = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
       if (event.data?.type === "LOVELINK_OPEN_FINAL_PREVIEW") {
+        if (typeof event.data?.gift === "string") setGiftSlug(event.data.gift);
         setPage("finalPreview");
         window.scrollTo(0, 0);
       } else if (event.data?.type === "LOVELINK_OPEN_CUSTOMIZATION") {
@@ -53,8 +55,8 @@ export default function App() {
     setSelected(id);
     localStorage.setItem("lovelink_gift_state", JSON.stringify({templateId:id}));
   };
-  if(page==="customization") return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="تخصيص هدية LoveLink" src="/stitch/customization.html" allow="microphone; autoplay" /></main>;
-  if(page==="finalPreview") { const cloud = new URLSearchParams({ api: `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/dynamic-api`, key: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "" }); return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="المعاينة النهائية لهدية LoveLink" src={`/stitch/final-preview.html?${cloud.toString()}`} allow="autoplay" /></main>; }
+  if(page==="customization") { const cloud = new URLSearchParams({ api: `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/dynamic-api`, key: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "" }); return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="تخصيص هدية LoveLink" src={`/stitch/customization.html?${cloud.toString()}`} allow="microphone; autoplay" /></main>; }
+  if(page==="finalPreview") { const cloud = new URLSearchParams({ api: `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/dynamic-api`, key: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "" }); if (giftSlug) cloud.set("gift", giftSlug); return <main className="stitch-custom-shell"><iframe className="stitch-custom-frame" title="المعاينة النهائية لهدية LoveLink" src={`/stitch/final-preview.html?${cloud.toString()}`} allow="autoplay" /></main>; }
   if(page==="preview") return <main className="stitch-preview-shell">
     <div className="stitch-preview-topbar">
       <button onClick={()=>{setPage("templates");window.scrollTo(0,0)}}><ArrowLeft size={17}/> رجوع للقوالب</button>
