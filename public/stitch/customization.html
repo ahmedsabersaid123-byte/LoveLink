@@ -1153,7 +1153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     async function uploadGiftMedia(value, slug) {
-      if (typeof value === 'string' && /^data:(image|audio)\\//i.test(value)) {
+      if (typeof value === 'string' && (value.startsWith('data:image/') || value.startsWith('data:audio/'))) {
         const response = await fetch(value);
         const blob = await response.blob();
         const ext = blob.type.split('/')[1]?.split(';')[0] || 'bin';
