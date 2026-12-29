@@ -172,7 +172,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span id="hdr-tpl-badge" class="hidden sm:inline-flex px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">الحب الملكي</span>
         </div>
 
-        <a href="/stitch/final-preview.html" data-nav="/stitch/final-preview.html" onclick="event.preventDefault(); saveGift(giftState); window.parent.postMessage({ type: 'LOVELINK_OPEN_FINAL_PREVIEW' }, window.location.origin);" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer shrink-0">
+        <a href="/stitch/final-preview.html" data-nav="/stitch/final-preview.html" data-cloud-save onclick="event.preventDefault(); saveGiftToCloud('preview');" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer shrink-0">
           <span>معاينة الهدية</span>
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
         </a>
@@ -624,11 +624,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </dl>
 
           <div class="flex flex-col gap-gutter-sm">
-            <a href="/stitch/final-preview.html" data-nav="/stitch/final-preview.html" onclick="event.preventDefault(); saveGift(giftState); window.parent.postMessage({ type: 'LOVELINK_OPEN_FINAL_PREVIEW' }, window.location.origin);" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer">
+            <a href="/stitch/final-preview.html" data-nav="/stitch/final-preview.html" onclick="event.preventDefault(); saveGiftToCloud('preview');" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
               <span>معاينة الهدية</span>
             </a>
-            <button type="button" onclick="saveGift(giftState); window.parent.postMessage({ type: 'LOVELINK_OPEN_FINAL_PREVIEW' }, window.location.origin);" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer shadow-sm">
+            <button type="button" data-cloud-save onclick="saveGiftToCloud('share');" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer shadow-sm">
               <span>تأكيد وإنشاء الهدية</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
             </button>
@@ -1132,6 +1132,96 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showToast('تم رفع الرسالة الصوتية بنجاح.');
       };
       reader.readAsDataURL(file);
+    }
+
+    const cloudParams = new URLSearchParams(window.location.search);
+    const cloudApiUrl = cloudParams.get('api') || '';
+    const cloudApiKey = cloudParams.get('key') || '';
+
+    async function uploadGiftBlob(blob, fileName, slug) {
+      const form = new FormData();
+      form.append('slug', slug);
+      form.append('file', blob, fileName || 'gift-media');
+      const response = await fetch(cloudApiUrl.replace(/dynamic-api\\/?$/, 'upload-gift-media'), {
+        method: 'POST',
+        headers: { 'apikey': cloudApiKey, 'Authorization': 'Bearer ' + cloudApiKey },
+        body: form
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error(result.error || 'تعذر رفع أحد الملفات.');
+      return 'storage://' + result.path;
+    }
+
+    async function uploadGiftMedia(value, slug) {
+      if (typeof value === 'string' && /^data:(image|audio)\\//i.test(value)) {
+        const response = await fetch(value);
+        const blob = await response.blob();
+        const ext = blob.type.split('/')[1]?.split(';')[0] || 'bin';
+        return await uploadGiftBlob(blob, 'gift-media.' + ext, slug);
+      }
+      if (Array.isArray(value)) return await Promise.all(value.map(item => uploadGiftMedia(item, slug)));
+      if (value && typeof value === 'object') {
+        const output = {};
+        for (const [key, child] of Object.entries(value)) output[key] = await uploadGiftMedia(child, slug);
+        return output;
+      }
+      return value;
+    }
+
+    async function saveGiftToCloud(mode) {
+      if (!cloudApiUrl || !cloudApiKey) {
+        showToast('إعدادات الاتصال بالسيرفر غير موجودة.');
+        return;
+      }
+      const buttons = Array.from(document.querySelectorAll('[data-cloud-save]'));
+      if (buttons.some(button => button.disabled)) return;
+      buttons.forEach(button => { button.disabled = true; button.dataset.oldText = button.innerHTML; button.innerHTML = '<span>جاري رفع الملفات وحفظ الهدية...</span>'; });
+      try {
+        const cleanDraft = await uploadGiftMedia(giftState, '__pending__');
+        const response = await fetch(cloudApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': cloudApiKey, 'Authorization': 'Bearer ' + cloudApiKey },
+          body: JSON.stringify({ template: giftState.templateId || 'royal', content: {} })
+        });
+        const created = await response.json().catch(() => ({}));
+        if (!response.ok || !created.success || !created.gift?.slug) throw new Error(created.error || 'تعذر إنشاء الهدية.');
+        const slug = created.gift.slug;
+        const content = await uploadGiftMedia(giftState, slug);
+        if (giftState.musicOption === 'custom' && giftState.customMusicStored) {
+          const musicBlob = await readCustomMusic();
+          if (!musicBlob) throw new Error('ملف الأغنية غير موجود على الجهاز. ارفعه من جديد.');
+          content.customMusicSrc = await uploadGiftBlob(musicBlob, giftState.customMusicName || 'music.mp3', slug);
+        }
+        const updateResponse = await fetch(cloudApiUrl, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'apikey': cloudApiKey, 'Authorization': 'Bearer ' + cloudApiKey },
+          body: JSON.stringify({ slug, content })
+        });
+        const updated = await updateResponse.json().catch(() => ({}));
+        if (!updateResponse.ok || !updated.success) throw new Error(updated.error || 'تم رفع الملفات لكن تعذر حفظ بيانات الهدية.');
+        const shareUrl = new URL('/stitch/final-preview.html', window.location.origin);
+        shareUrl.searchParams.set('api', cloudApiUrl);
+        shareUrl.searchParams.set('key', cloudApiKey);
+        shareUrl.searchParams.set('gift', slug);
+        if (mode === 'preview') {
+          window.parent.postMessage({ type: 'LOVELINK_OPEN_FINAL_PREVIEW', gift: slug }, window.location.origin);
+        } else {
+          const modal = document.createElement('div');
+          modal.id = 'share-result';
+          modal.className = 'fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4';
+          modal.innerHTML = '<div class="bg-white text-slate-900 rounded-xl p-6 max-w-md w-full text-center"><h2 class="text-xl font-bold mb-3">اتعملت هديتك!</h2><p class="mb-3">ده رابط المشاركة الحقيقي، افتحيه للتأكد من الهدية.</p><input id="share-url-input" readonly class="w-full border rounded p-2 text-sm mb-3" dir="ltr"><button type="button" id="copy-share-url" class="px-5 py-2 rounded bg-rose-800 text-white">نسخ الرابط</button></div>';
+          document.body.appendChild(modal);
+          document.getElementById('share-url-input').value = shareUrl.toString();
+          document.getElementById('copy-share-url').onclick = async () => {
+            try { await navigator.clipboard.writeText(shareUrl.toString()); document.getElementById('copy-share-url').textContent = 'تم النسخ'; }
+            catch { document.getElementById('share-url-input').select(); showToast('انسخ الرابط من المربع.'); }
+          };
+        }
+      } catch (error) {
+        showToast(error.message || 'حصل خطأ أثناء حفظ الهدية.');
+      } finally {
+        buttons.forEach(button => { button.disabled = false; button.innerHTML = button.dataset.oldText || button.innerHTML; delete button.dataset.oldText; });
+      }
     }
 
     function formatTimer(sec) {
